@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第 35 届大学生物理竞赛真题精讲（3,6,7,9–17 题 · 零基础一通百通版）</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #7c3aed;
+    --accent-soft: #f5f3ff;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --code-bg: #f8fafc;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --radius: 12px;
+    --sidebar-w: 278px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #263248;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.13);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.13);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.13);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.13);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.13);
+    --code-bg: #0f172a;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .app { display: flex; }
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 18px 14px;
+    overflow-y: auto;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 980px;
+    padding: 28px 32px 80px;
+  }
+  .brand { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .brand h1 { margin: 0; font-size: 17px; line-height: 1.35; color: var(--primary); }
+  .brand .sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .year-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .year-links a {
+    flex: 1 0 28%; text-align: center; text-decoration: none; font-size: 11.8px;
+    padding: 5px 4px; border-radius: 7px; border: 1px solid var(--border);
+    color: var(--text-muted); background: var(--surface-2); font-weight: 600;
+  }
+  .year-links a.curr { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .progress-box { background: var(--surface-2); border-radius: 9px; padding: 10px 12px; font-size: 12.5px; }
+  .prog-bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.25s ease; }
+  .nav-list { display: flex; flex-direction: column; gap: 4px; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 13px;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item.done { color: var(--success); }
+  .nav-tag { font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); color: var(--text-muted); flex-shrink: 0; }
+  .theme-btn {
+    margin-top: auto; appearance: none; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); padding: 8px 12px;
+    border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px; margin-bottom: 24px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 22px; }
+  .hero p { margin: 6px 0; font-size: 14px; color: var(--text-muted); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; }
+  .prob-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px 26px; margin-bottom: 28px;
+  }
+  .prob-header {
+    display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid var(--border);
+  }
+  .prob-title-wrap h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+  .b-blue { background: var(--primary-soft); color: var(--primary); }
+  .b-purple { background: var(--accent-soft); color: var(--accent); }
+  .b-green { background: var(--success-soft); color: var(--success); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .master-btn {
+    appearance: none; border: 1.5px solid var(--border); background: var(--surface-2);
+    color: var(--text); padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .master-btn.is-done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .sec-block { margin: 18px 0; }
+  .sec-h { display: flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 700; margin: 0 0 10px; color: var(--primary); }
+  .sec-h .idx {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px; background: var(--primary); color: #fff; font-size: 12px; flex-shrink: 0;
+  }
+  .orig-q { background: var(--surface-2); border-left: 4px solid var(--primary); border-radius: 8px; padding: 13px 16px; font-size: 14.5px; }
+  .orig-q .radar { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13.5px; color: var(--accent); }
+  .dict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .dict-item { background: var(--code-bg); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; font-size: 13.5px; }
+  .dict-item .d-name { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .derive-box { background: var(--code-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 9px; padding: 14px 16px; margin: 10px 0; }
+  .math-line { overflow-x: auto; padding: 6px 0; margin: 4px 0; }
+  math { math-style: normal; font-size: 1.08em; }
+  .math-line math { font-size: 1.15em; }
+  .step-box { background: var(--surface-2); border-radius: 9px; padding: 13px 16px; margin: 8px 0; }
+  .step-box p { margin: 6px 0; }
+  .warn-box { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 8px; padding: 11px 14px; margin: 10px 0; font-size: 13.8px; }
+  .sop-box { background: var(--success-soft); border-left: 4px solid var(--success); border-radius: 8px; padding: 13px 16px; margin: 10px 0; font-size: 14px; }
+  .viz-box { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 12px 0; }
+  .viz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .viz-title { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 4px 10px; }
+  .btn-sm { appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+  .btn-sm:hover, .btn-sm.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  canvas { display: block; width: 100%; max-width: 100%; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+  .readout { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .readout span { background: var(--surface); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; }
+  table.mini-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13.5px; }
+  table.mini-tbl th, table.mini-tbl td { border: 1px solid var(--border); padding: 6px 10px; text-align: center; }
+  table.mini-tbl th { background: var(--surface-2); color: var(--primary); }
+  @media (max-width: 880px) {
+    .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    .app { flex-direction: column; }
+    .main { margin-left: 0; padding: 18px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>第 35 届真题深度精讲</h1>
+      <div class="sub">2018 年 12 月 · 12 题全精讲<br/>纯小白零跳步 · 9 个互动模拟器</div>
+    </div>
+    <div class="year-links">
+      <a href="index.html">总导航</a>
+      <a href="第39届真题精讲.html">39届</a>
+      <a href="第38届真题精讲.html">38届</a>
+      <a href="第37届真题精讲.html">37届</a>
+      <a href="第36届真题精讲.html">36届</a>
+      <a href="第35届真题精讲.html" class="curr">35届</a>
+    </div>
+    <div class="progress-box">
+      <div>本卷掌握进度：<strong id="prog-text">0 / 12</strong></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <nav class="nav-list">
+      <a class="nav-item" href="#q3" data-nav="q3"><span>3. 玻尔兹曼熵与绝热熵增</span><span class="nav-tag">热二</span></a>
+      <a class="nav-item" href="#q6" data-nav="q6"><span>6. 基尔霍夫节点与回路方程</span><span class="nav-tag">电路</span></a>
+      <a class="nav-item" href="#q7" data-nav="q7"><span>7. 迈克尔逊条纹缩进与级次</span><span class="nav-tag">干涉</span></a>
+      <a class="nav-item" href="#q9" data-nav="q9"><span>9. 经典地球黑洞半径与 g₀</span><span class="nav-tag">引力</span></a>
+      <a class="nav-item" href="#q10" data-nav="q10"><span>10. 相对论火箭头尾发激光</span><span class="nav-tag">相对论</span></a>
+      <a class="nav-item" href="#q11" data-nav="q11"><span>11. 3D块 vs 2D薄板标度电阻</span><span class="nav-tag">标度15</span></a>
+      <a class="nav-item" href="#q12" data-nav="q12"><span>12. 振动激发阶跃与循环效率</span><span class="nav-tag">热机15</span></a>
+      <a class="nav-item" href="#q13" data-nav="q13"><span>13. 三球细杆沿墙下滑离墙</span><span class="nav-tag">力学15</span></a>
+      <a class="nav-item" href="#q14" data-nav="q14"><span>14. 非均匀介质双曲线光路</span><span class="nav-tag">光学15</span></a>
+      <a class="nav-item" href="#q15" data-nav="q15"><span>15. 相对论圆环切向恒力弹力</span><span class="nav-tag">相对论20</span></a>
+      <a class="nav-item" href="#q16" data-nav="q16"><span>16. 加速斜木块与小球纯滚动</span><span class="nav-tag">刚体20</span></a>
+      <a class="nav-item" href="#q17" data-nav="q17"><span>17. 电磁感应RC导轨滑棒</span><span class="nav-tag">物理组20</span></a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle">🌙 切换深色护眼模式</button>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <noscript><div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:#fef2f2;border:1px solid #f87171;color:#b91c1c;font-weight:700;font-size:13.5px;">⚠️ 当前查看器禁用了 JavaScript，所以交互动画无法运行！请在文件夹中直接双击本 HTML 文件，用 Chrome 或 Edge 浏览器打开即可观看全部动画。</div></noscript>
+      <h2>第 35 届全国部分地区大学生物理竞赛 · 精讲（3、6、7、9–17 题）</h2>
+      <p>横扫 5 道黄金填空题 + 4 道 15 分必做计算题 + 3 道 20 分压轴限做大题！从<strong>二维方块电阻标度律、双原子分子振动潜热跳变、靠墙滑杆 48.2° 普适离墙角</strong>，到<strong>相对论双曲运动绕环弹力、加速斜块逆向滚球、电容等效质量 B²l²C</strong>，9 个专属互动模拟器带你把每道大题看透！</p>
+      <div class="pill-row">
+        <span class="pill">🎛️ 9 个专属实时物理模拟器</span>
+        <span class="pill">🔍 官方解答细节排雷</span>
+        <span class="pill">📖 公式全部零跳步推导</span>
+        <span class="pill">📐 离线原生 MathML</span>
+      </div>
+    </div>
+
+    <!-- ==================== Q3 ==================== -->
+    <article class="prob-card" id="q3">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 3 题 · 玻尔兹曼熵公式 &amp; 绝热过程熵增加原理</h3>
+          <div class="badges">
+            <span class="badge b-blue">填空题 · 6 分</span>
+            <span class="badge b-purple">热力学第二定律 · 统计物理</span>
+            <span class="badge b-green">官方答案：S = k ln W ； S_B ≥ S_A</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q3">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 零基础直觉秒懂</div>
+        <div class="orig-q">
+          热力学系统处于某一宏观态时，将它的熵记为 <math><mi>S</mi></math>，该宏观态包含的微观态数记为 <math><mi>W</mi></math>，玻尔兹曼假设两者的关系为 ______。一个系统从平衡态 <math><mi>A</mi></math> 经绝热过程到达平衡态 <math><mi>B</mi></math>，状态 <math><mi>A</mi></math> 的熵 <math><msub><mi>S</mi><mi>A</mi></msub></math> 与状态 <math><mi>B</mi></math> 的熵 <math><msub><mi>S</mi><mi>B</mi></msub></math> 之间大小关系必为 ______。
+        </div>
+        <div class="dict-grid">
+          <div class="dict-item">
+            <div class="d-name">玻尔兹曼墓碑公式：<math><mi>S</mi><mo>=</mo><mi>k</mi><mi>ln</mi><mi>W</mi></math></div>
+            为什么偏偏要取<strong>对数 <math><mi>ln</mi></math></strong>？因为两杯水合在一起，总微观排列数是<strong>相乘</strong>（<math><mi>W</mi><mo>=</mo><msub><mi>W</mi><mn>1</mn></msub><msub><mi>W</mi><mn>2</mn></msub></math>），而总熵必须像体积、质量一样是<strong>相加</strong>（<math><mi>S</mi><mo>=</mo><msub><mi>S</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>2</mn></msub></math>）！世界上唯一能把乘法变加法的函数就是对数！系数 <math><mi>k</mi><mo>≈</mo><mn>1.38</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>23</mn></mrow></msup><mspace width="0.15em"/><mi>J/K</mi></math> 为玻尔兹曼常量。
+          </div>
+          <div class="dict-item">
+            <div class="d-name">绝热过程熵增原理：<math><msub><mi>S</mi><mi>B</mi></msub><mo>≥</mo><msub><mi>S</mi><mi>A</mi></msub></math></div>
+            由克劳修斯不等式 <math><mi>d</mi><mi>S</mi><mo>≥</mo><mfrac><mrow><mi>đ</mi><mi>Q</mi></mrow><mi>T</mi></mfrac></math>，绝热过程 <math><mi>đ</mi><mi>Q</mi><mo>=</mo><mn>0</mn></math>，所以必有 <math><mi>d</mi><mi>S</mi><mo>≥</mo><mn>0</mn></math>！其中<strong>取等号（<math><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><msub><mi>S</mi><mi>A</mi></msub></math>）对应可逆绝热</strong>（如第 39 届第 7 题），<strong>取严格大于号（<math><msub><mi>S</mi><mi>B</mi></msub><mo>&gt;</mo><msub><mi>S</mi><mi>A</mi></msub></math>）对应不可逆绝热</strong>（如绝热自由膨胀、摩擦生热）！
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q6 ==================== -->
+    <article class="prob-card" id="q6">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 6 题 · 基尔霍夫定律实战：节点电流 KCL &amp; 回路电压 KVL 永不写错符号口诀</h3>
+          <div class="badges">
+            <span class="badge b-blue">填空题 · 6 分</span>
+            <span class="badge b-purple">直流电路 · 基尔霍夫定律</span>
+            <span class="badge b-green">官方答案：I₁ + I₂ = I₃ ； I₁R₁ − I₂R₂ = ε₁ − ε₂</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q6">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 永不翻车列方程 SOP</div>
+        <div class="orig-q">
+          直流电路中共有三条支路汇交于上方节点：左支路含上正下负电源 <math><msub><mi>ε</mi><mn>1</mn></msub></math> 与电阻 <math><msub><mi>R</mi><mn>1</mn></msub></math>（电流 <math><msub><mi>I</mi><mn>1</mn></msub></math> 向上流入节点）；中支路含上正下负电源 <math><msub><mi>ε</mi><mn>2</mn></msub></math> 与电阻 <math><msub><mi>R</mi><mn>2</mn></msub></math>（电流 <math><msub><mi>I</mi><mn>2</mn></msub></math> 向上流入节点）；右支路含负载 <math><mi>R</mi></math>（电流 <math><msub><mi>I</mi><mn>3</mn></msub></math> 向右流出节点）。据此，节点电流方程为 ______，左侧小回路电压方程为 ______。
+        </div>
+        <div class="step-box">
+          <p><strong>① 第 1 空（KCL 节点电流定律 = 电荷守恒）：</strong>流入节点的电流之和 = 流出节点的电流之和：</p>
+          <div class="math-line"><math><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><msub><mi>I</mi><mn>3</mn></msub></math></div>
+          <p><strong>② 第 2 空（KVL 回路电压定律 = 绕一圈电势升降总和为 0）：</strong>选左侧小回路按<strong>顺时针</strong>绕一圈（左支路向上 → 中支路向下回到起点）：</p>
+          <ul>
+            <li>经左支路向上：先<strong>顺着 <math><msub><mi>I</mi><mn>1</mn></msub></math></strong> 过 <math><msub><mi>R</mi><mn>1</mn></msub></math>（电势降 <strong><math><mo>−</mo><msub><mi>I</mi><mn>1</mn></msub><msub><mi>R</mi><mn>1</mn></msub></math></strong>），再从 <math><msub><mi>ε</mi><mn>1</mn></msub></math> 负极走到正极（电势升 <strong><math><mo>+</mo><msub><mi>ε</mi><mn>1</mn></msub></math></strong>）；</li>
+            <li>经中支路向下：先从 <math><msub><mi>ε</mi><mn>2</mn></msub></math> 正极走到负极（电势降 <strong><math><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub></math></strong>），再<strong>逆着 <math><msub><mi>I</mi><mn>2</mn></msub></math></strong> 过 <math><msub><mi>R</mi><mn>2</mn></msub></math>（电势升 <strong><math><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><msub><mi>R</mi><mn>2</mn></msub></math></strong>）；</li>
+            <li>绕回起点总变化为 0：<math><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>I</mi><mn>1</mn></msub><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></math>，移项即得标准式：</li>
+          </ul>
+          <div class="math-line"><math><msub><mi>I</mi><mn>1</mn></msub><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><msub><mi>I</mi><mn>2</mn></msub><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msub><mi>ε</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ε</mi><mn>2</mn></msub></math></div>
+        </div>
+        <div class="sop-box">
+          <strong>万能不出错口诀：</strong>写 KVL 时把方程统一记作 <strong><math><mo>∑</mo><mo>(</mo><mtext>绕行同向</mtext><mi>I</mi><mi>R</mi><mo>)</mo><mo>=</mo><mo>∑</mo><mo>(</mo><mtext>绕行负到正</mtext><mi>ε</mi><mo>)</mo></math></strong>——绕行方向跟电流同向取正、反向取负；从电池短杠到长杠取正、长杠到短杠取负，3 秒写出零错号！
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q7 ==================== -->
+    <article class="prob-card" id="q7">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 7 题 · 迈克尔逊干涉仪等倾条纹：亮环“缩进中心”意味着臂差变小！</h3>
+          <div class="badges">
+            <span class="badge b-blue">填空题 · 6 分</span>
+            <span class="badge b-purple">波动光学 · 迈克尔逊干涉仪</span>
+            <span class="badge b-green">官方答案：5.893 × 10⁴ ； K − 200</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q7">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          用钠黄光（<math><mi>λ</mi><mo>=</mo><mn>589.3</mn><mspace width="0.2em"/><mi>nm</mi></math>）观察迈克尔逊干涉仪的等倾圆条纹，开始时中心为亮斑。移动干涉仪一臂的平面镜，观察到共有 <math><mn>200</mn></math> 个亮环<strong>缩进中心</strong>，视场中心仍为亮斑，则平面镜移动的距离为 ______ nm。若开始时中心亮斑的干涉级次为 <math><mi>K</mi></math>，则最后中心亮斑的干涉级次为 ______。
+          <div class="radar">🎯 审题抓手：两个核心考点——① 迈克尔逊动镜每移动 <strong><math><mfrac><mi>λ</mi><mn>2</mn></mfrac></math></strong>（不是 <math><mi>λ</mi></math>！因为光一去一回走两遍），中心吞吐 1 个亮环；② 等倾干涉<strong>中心级次最高、外圈级次更低</strong>，亮环往里“缩进”说明高阶条纹被吃掉了，中心级次在<strong>减小</strong>！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>公式从哪来？（1 分钟彻底弄清“缩进” vs “冒出”！）</div>
+        <div class="derive-box">
+          <p>迈克尔逊干涉仪等价于厚度为 <math><mi>d</mi></math>（两臂光程差的一半）的空气薄膜等倾干涉，倾角 <math><mi>i</mi></math> 处亮环满足：</p>
+          <div class="math-line"><math><mn>2</mn><mi>d</mi><mi>cos</mi><mi>i</mi><mo>=</mo><mi>k</mi><mi>λ</mi></math></div>
+          <ul>
+            <li><strong>看级次分布：</strong>视场正中心 <math><mi>i</mi><mo>=</mo><mn>0</mn></math>，<math><mi>cos</mi><mi>i</mi><mo>=</mo><mn>1</mn></math> 最大，所以中心干涉级次 <strong><math><mi>K</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>d</mi></mrow><mi>λ</mi></mfrac></math> 是全视场最大的</strong>！越往外圈，<math><mi>i</mi></math> 越大，<math><mi>cos</mi><mi>i</mi></math> 越小，级次依次是 <math><mi>K</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="0.15em"/><mi>K</mi><mo>−</mo><mn>2</mn><mo>,</mo><mo>…</mo></math></li>
+            <li><strong>看“缩进”还是“冒出”：</strong>固定某条标号为 <math><mi>k</mi></math> 的亮环，它的张角满足 <math><mi>cos</mi><mi>i</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>λ</mi></mrow><mrow><mn>2</mn><mi>d</mi></mrow></mfrac></math>。当你<strong>减小 <math><mi>d</mi></math></strong> 时，<math><mi>cos</mi><mi>i</mi></math> 变大 ⇒ 角度 <math><mi>i</mi></math> 变小 ⇒ 这条亮环<strong>向中心收缩，最终一头扎进中心消失（缩进中心）</strong>！同时中心级次 <math><mi>K</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>d</mi></mrow><mi>λ</mi></mfrac></math> 变小！</li>
+            <li>反之，当你<strong>增大 <math><mi>d</mi></math></strong> 时，<math><mi>i</mi></math> 变大 ⇒ 亮环不断从中心<strong>冒出并向外扩张</strong>，中心级次 <math><mi>K</mi></math> 增大！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>互动模拟器：左右拖动动镜 Δd，亲眼看亮环“缩进”和“冒出”！</div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 迈克尔逊等倾圆条纹实时吞吐与级次仿真（可往左缩进 / 往右冒出）</span></div>
+          <canvas id="cv-q7" width="700" height="225"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">等效空气膜厚度变化 Δd（半波长数）：<input id="q7-d" type="range" min="-8" max="8" step="0.1" value="-3.0" /><strong id="q7-dv">−3.0 (λ/2)</strong></label>
+          </div>
+          <div class="readout" id="q7-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">4</span>真题数值秒算</div>
+        <div class="step-box">
+          <p><strong>第 1 空：</strong>缩进 <math><mi>Δ</mi><mi>N</mi><mo>=</mo><mn>200</mn></math> 个亮环，平面镜移动距离 <math><mi>Δ</mi><mi>d</mi><mo>=</mo><mi>Δ</mi><mi>N</mi><mo>⋅</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mo>=</mo><mn>200</mn><mo>×</mo><mfrac><mrow><mn>589.3</mn><mspace width="0.15em"/><mi>nm</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn>5.893</mn><mo>×</mo><msup><mn>10</mn><mn>4</mn></msup><mspace width="0.15em"/><mi>nm</mi></math>。（注意单位本身就是 nm，别多此一举换算成米再忘写单位！）</p>
+          <p><strong>第 2 空：</strong>200 个高阶亮环缩进消失，中心级次降了 200，故最终级次为 <strong><math><mi>K</mi><mo>−</mo><mn>200</mn></math></strong>！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q9 ==================== -->
+    <article class="prob-card" id="q9">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 9 题 · 经典“地球黑洞”：看清是光子圆周轨道（无系数 2！）</h3>
+          <div class="badges">
+            <span class="badge b-blue">填空题 · 6 分</span>
+            <span class="badge b-purple">万有引力 · 第一宇宙速度</span>
+            <span class="badge b-green">官方答案：4.5 × 10⁻³ ； 2.0 × 10¹⁹</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q9">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 防套背公式大排雷</div>
+        <div class="orig-q">
+          设想将地球挤压成半径为 <math><msub><mi>R</mi><mn>0</mn></msub></math> 的小球体，光子在小球体的万有引力作用下，<strong>恰好能沿球体表面作匀速圆周运动</strong>，地球便成为一个“黑洞”。已知地球真实半径 <math><mi>R</mi><mo>=</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.15em"/><mi>m</mi></math>，地面重力加速度 <math><mi>g</mi><mo>=</mo><mn>9.8</mn><mspace width="0.15em"/><msup><mi>m/s</mi><mn>2</mn></msup></math>，真空光速 <math><mi>c</mi><mo>=</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.15em"/><mi>m/s</mi></math>。地球成为“黑洞”的半径为 ______ m，此时地球“表面”重力加速度 <math><msub><mi>g</mi><mn>0</mn></msub><mo>=</mo></math> ______ <math><msup><mi>m/s</mi><mn>2</mn></msup></math>。（保留两位有效数字，仅考虑经典引力。）
+          <div class="radar">🎯 防踩坑最高警报：别一看到“黑洞”就反射性套史瓦西半径 <math><mfrac><mrow><mn>2</mn><mi>G</mi><mi>M</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac></math>（那是逃逸速度等于 <math><mi>c</mi></math>）！本题白纸黑字写着“<strong>沿表面作匀速圆周运动</strong>”——也就是<strong>第一宇宙速度等于 <math><mi>c</mi></math></strong>，没有 2！</div>
+        </div>
+        <div class="step-box">
+          <p><strong>① 黄金代换消去未知的 <math><mi>G</mi><mi>M</mi></math>：</strong>地面重力等于万有引力，<math><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>=</mo><mi>g</mi><mspace width="0.4em"/><mo>⟹</mo><mspace width="0.4em"/><mi>G</mi><mi>M</mi><mo>=</mo><mi>g</mi><msup><mi>R</mi><mn>2</mn></msup></math>。</p>
+          <p><strong>② 光子沿半径 <math><msub><mi>R</mi><mn>0</mn></msub></math> 表面做匀速圆周运动（万有引力提供向心力）：</strong></p>
+          <div class="math-line">
+            <math><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><msubsup><mi>R</mi><mn>0</mn><mn>2</mn></msubsup></mfrac><mo>=</mo><mi>m</mi><mfrac><msup><mi>c</mi><mn>2</mn></msup><msub><mi>R</mi><mn>0</mn></msub></mfrac><mspace width="0.6em"/><mo>⟹</mo><mspace width="0.6em"/><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>g</mi><msup><mi>R</mi><mn>2</mn></msup></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>9.8</mn><mo>×</mo><msup><mrow><mo>(</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>)</mo></mrow><mn>2</mn></msup></mrow><msup><mrow><mo>(</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mo>≈</mo><mn>4.46</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>≈</mo><mn>4.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mspace width="0.2em"/><mi>m</mi></math>
+          </div>
+          <p><strong>③ 新“表面”重力加速度 <math><msub><mi>g</mi><mn>0</mn></msub></math>（直接等于向心加速度 <math><mfrac><msup><mi>c</mi><mn>2</mn></msup><msub><mi>R</mi><mn>0</mn></msub></mfrac></math>！）：</strong></p>
+          <div class="math-line">
+            <math><msub><mi>g</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><msubsup><mi>R</mi><mn>0</mn><mn>2</mn></msubsup></mfrac><mo>=</mo><mfrac><msup><mi>c</mi><mn>2</mn></msup><msub><mi>R</mi><mn>0</mn></msub></mfrac><mo>=</mo><mfrac><msup><mi>c</mi><mn>4</mn></msup><mrow><mi>g</mi><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mn>16</mn></msup></mrow><mrow><mn>4.46</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup><mspace width="0.2em"/><msup><mi>m/s</mi><mn>2</mn></msup></math>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q10 ==================== -->
+    <article class="prob-card" id="q10">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 10 题 · 相对论火箭头尾发激光：尺缩追及法 &amp; 洛伦兹变换双杀！</h3>
+          <div class="badges">
+            <span class="badge b-blue">填空题 · 6 分</span>
+            <span class="badge b-purple">狭义相对论 · 长度收缩与光速不变</span>
+            <span class="badge b-green">官方答案：l₀/c ； √[(c−v)/(c+v)] · l₀/c</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q10">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 双解法零跳步秒杀</div>
+        <div class="orig-q">
+          静长为 <math><msub><mi>l</mi><mn>0</mn></msub></math> 的火箭以恒定速度 <math><mover><mi>v</mi><mo>→</mo></mover></math> 向右相对某惯性系 <math><mi>S</mi></math> 运动。从火箭头部 <math><mi>A</mi></math> 发出一个光信号，火箭上观察者认为需经时间 <math><msup><mi>t</mi><mo>'</mo></msup><mo>=</mo></math> ______ 到达尾部 <math><mi>B</mi></math>；<math><mi>S</mi></math> 系观察者认为需经时间 <math><mi>t</mi><mo>=</mo></math> ______ 到达尾部 <math><mi>B</mi></math>。（速率 <math><mi>v</mi></math> 可与光速 <math><mi>c</mi></math> 比拟。）
+          <div class="radar">🎯 审题抓手：最容易踩的坑是直接给 <math><msup><mi>t</mi><mo>'</mo></msup></math> 乘个 <math><mi>γ</mi></math>（错！发信在 <math><mi>A</mi></math>、收信在 <math><mi>B</mi></math>，<strong>不是同一地点</strong>，不能直接套钟慢公式 <math><mi>t</mi><mo>=</mo><mi>γ</mi><msup><mi>t</mi><mo>'</mo></msup></math>！）。地面系看：火箭先<strong>尺缩</strong>，而且尾部 <math><mi>B</mi></math> 正<strong>迎着激光往前冲</strong>，所以 <math><mi>t</mi></math> 反而比 <math><msup><mi>t</mi><mo>'</mo></msup></math> 更短！</div>
+        </div>
+        <div class="derive-box">
+          <p><strong>第 1 空（火箭系 <math><msup><mi>S</mi><mo>'</mo></msup></math>）：</strong>火箭相对自己静止，长度就是原长 <math><msub><mi>l</mi><mn>0</mn></msub></math>，真空光速恒为 <math><mi>c</mi></math>，故 <strong><math><msup><mi>t</mi><mo>'</mo></msup><mo>=</mo><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac></math></strong>。</p>
+          <p><strong>第 2 空（地面系 <math><mi>S</mi></math> · 方法一：尺缩 + 迎面相遇小学题！）：</strong><br/>
+          在 <math><mi>S</mi></math> 系看来，高速向右飞的火箭发生长度收缩，长度只有 <math><mi>l</mi><mo>=</mo><msub><mi>l</mi><mn>0</mn></msub><msqrt><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></msqrt></math>。激光从头 <math><mi>A</mi></math> <strong>向左以 <math><mi>c</mi></math></strong> 飞出，同时尾 <math><mi>B</mi></math> <strong>向右以 <math><mi>v</mi></math></strong> 迎面撞来！两者相向而行，路程相加等于 <math><mi>l</mi></math>：<math><mi>c</mi><mi>t</mi><mo>+</mo><mi>v</mi><mi>t</mi><mo>=</mo><mi>l</mi></math>！</p>
+          <div class="math-line">
+            <math><mi>t</mi><mo>=</mo><mfrac><mi>l</mi><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>l</mi><mn>0</mn></msub><msqrt><mn>1</mn><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mrow><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac><mfrac><msqrt><mo>(</mo><mi>c</mi><mo>−</mo><mi>v</mi><mo>)</mo><mo>(</mo><mi>c</mi><mo>+</mo><mi>v</mi><mo>)</mo></msqrt><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac><mo>=</mo><msqrt><mfrac><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac></msqrt><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac></math>
+          </div>
+          <p><strong>方法二（洛伦兹时间变换一步复核）：</strong>事件 1（发）到事件 2（收）在 <math><msup><mi>S</mi><mo>'</mo></msup></math> 系中 <math><mi>Δ</mi><msup><mi>x</mi><mo>'</mo></msup><mo>=</mo><mo>−</mo><msub><mi>l</mi><mn>0</mn></msub></math>（向左走！）、<math><mi>Δ</mi><msup><mi>t</mi><mo>'</mo></msup><mo>=</mo><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac></math>，代入 <math><mi>Δ</mi><mi>t</mi><mo>=</mo><mi>γ</mi><mo>(</mo><mi>Δ</mi><msup><mi>t</mi><mo>'</mo></msup><mo>+</mo><mfrac><mrow><mi>v</mi><mi>Δ</mi><msup><mi>x</mi><mo>'</mo></msup></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>v</mi><mo>/</mo><mi>c</mi></mrow><msqrt><mn>1</mn><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mfrac><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac><mo>=</mo><msqrt><mfrac><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac></msqrt><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac></math>！完美一致！（注：如果是从尾 <math><mi>B</mi></math> 射向头 <math><mi>A</mi></math> 同向追及，根号里分子分母倒过来变成 <math><msqrt><mfrac><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow></mfrac></msqrt><mfrac><msub><mi>l</mi><mn>0</mn></msub><mi>c</mi></mfrac></math>！）</p>
+        </div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 相对论火箭头尾发激光：火箭系 vs 地面系（尺缩+迎面撞光）实时对比</span></div>
+          <canvas id="cv-q10" width="700" height="215"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">火箭速率 v/c：<input id="q10-v" type="range" min="0" max="0.95" step="0.02" value="0.60" /><strong id="q10-vv">0.60 c</strong></label>
+          </div>
+          <div class="readout" id="q10-readout"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q11 ==================== -->
+    <article class="prob-card" id="q11">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 11 题 · 标度律惊天反转：3D 块放大电阻减半，2D 薄方板放大电阻居然不变！</h3>
+          <div class="badges">
+            <span class="badge b-blue">必做计算题 · 15 分</span>
+            <span class="badge b-purple">恒定电流场 · 标度分析与流管法</span>
+            <span class="badge b-green">官方答案：图 1 为 5 Ω ； 图 2 仍为 5 Ω</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q11">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          （1）如图 1，三条边长各为 <math><msub><mi>l</mi><mn>1</mn></msub><mo>,</mo><msub><mi>l</mi><mn>2</mn></msub><mo>,</mo><msub><mi>l</mi><mn>3</mn></msub></math> 的均匀长方体电阻块，电流从左侧表面 <math><mi>A</mi></math> 均匀流到右侧表面 <math><mi>B</mi></math>（沿 <math><msub><mi>l</mi><mn>3</mn></msub></math> 方向），测得电阻 <math><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>10</mn><mspace width="0.15em"/><mi>Ω</mi></math>。若将其<strong>各边长都增大一倍</strong>，质材不变，求电阻 <math><msubsup><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow><mo>*</mo></msubsup></math>。<br/>
+          （2）如图 2，每边长为 <math><mi>l</mi></math> 的均匀正方形电阻<strong>薄平板</strong>（厚度 <math><mi>h</mi></math> 很薄且固定不变），测得对角 <math><mi>A</mi><mo>,</mo><mi>B</mi></math> 两端间电阻 <math><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>5</mn><mspace width="0.15em"/><mi>Ω</mi></math>。若将<strong>每边长都增为 <math><mn>2</mn><mi>l</mi></math></strong>，质材不变，试分析判定对应的电阻 <math><msubsup><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow><mo>*</mo></msubsup></math>。
+          <div class="radar">🎯 审题抓手：图 2 的电流从对角点 <math><mi>A</mi></math> 涌向 <math><mi>B</mi></math>，电流线是弯弯曲曲的非均匀分布，根本算不出解析值——但这正是本题神妙之处：<strong>用“电流管微元 + 几何相似标度律”</strong>，压根不需要解偏微分方程，2 句话直接给出严格答案！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>核心原理解析：为什么 3D 变一半，2D 薄板纹丝不动？</div>
+        <div class="derive-box">
+          <p><strong>（1）图 1（三维立体全放大 2 倍）：</strong>电流均匀沿 <math><msub><mi>l</mi><mn>3</mn></msub></math> 流过横截面 <math><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub></math>，原电阻 <math><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>ρ</mi><msub><mi>l</mi><mn>3</mn></msub></mrow><mrow><msub><mi>l</mi><mn>1</mn></msub><msub><mi>l</mi><mn>2</mn></msub></mrow></mfrac><mo>=</mo><mn>10</mn><mspace width="0.15em"/><mi>Ω</mi></math>。三边全部翻倍后（长度 ×2，截面积 ×4）：</p>
+          <div class="math-line">
+            <math><msubsup><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow><mo>*</mo></msubsup><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>(</mo><mn>2</mn><msub><mi>l</mi><mn>3</mn></msub><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><msub><mi>l</mi><mn>1</mn></msub><mo>)</mo><mo>(</mo><mn>2</mn><msub><mi>l</mi><mn>2</mn></msub><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>5</mn><mspace width="0.15em"/><mi>Ω</mi></math>
+          </div>
+          <p><strong>（2）图 2（二维薄平板仅平面边长放大 2 倍，厚度 <math><mi>h</mi></math> 不变！）：</strong></p>
+          <ol>
+            <li><strong>切分微电流管：</strong>把小正方形里的非均匀电流沿着电流线（和等势线）切成无数根细窄弯曲的“小流管”，每根流管又切成极小的近似长方体微元（沿电流方向长 <math><mi>d</mi><mi>s</mi></math>、横向宽 <math><mi>d</mi><mi>w</mi></math>、垂直纸面厚度 <math><mi>h</mi></math>），微元电阻 <math><mi>d</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.1em"/><mi>d</mi><mi>s</mi></mrow><mrow><mi>h</mi><mspace width="0.1em"/><mi>d</mi><mi>w</mi></mrow></mfrac></math>。</li>
+            <li><strong>几何相似标度：</strong>把平面边长从 <math><mi>l</mi></math> 等比拉大到 <math><mn>2</mn><mi>l</mi></math>，边界形状完全相似，所以所有电流线和等势线构成的流管网格也<strong>原封不动等比放大 2 倍</strong>！每个对应微元变成：长 <math><mn>2</mn><mspace width="0.1em"/><mi>d</mi><mi>s</mi></math>、宽 <math><mn>2</mn><mspace width="0.1em"/><mi>d</mi><mi>w</mi></math>、厚仍为 <math><mi>h</mi></math>！</li>
+            <li><strong>一翻倍一减半，完美抵消！</strong></li>
+          </ol>
+          <div class="math-line">
+            <math><mi>d</mi><msup><mi>R</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>(</mo><mn>2</mn><mspace width="0.1em"/><mi>d</mi><mi>s</mi><mo>)</mo></mrow><mrow><mi>h</mi><mo>(</mo><mn>2</mn><mspace width="0.1em"/><mi>d</mi><mi>w</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.1em"/><mi>d</mi><mi>s</mi></mrow><mrow><mi>h</mi><mspace width="0.1em"/><mi>d</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mi>d</mi><mi>R</mi><mspace width="0.8em"/><mo>⟹</mo><mspace width="0.8em"/><msubsup><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow><mo>*</mo></msubsup><mo>=</mo><msub><mi>R</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>5</mn><mspace width="0.15em"/><mi>Ω</mi></math>
+          </div>
+        </div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 3D 块 vs 2D 薄方板（流管微元放大对比）标度律模拟器</span></div>
+          <canvas id="cv-q11" width="700" height="225"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">边长放大倍数 k：<input id="q11-k" type="range" min="1" max="3" step="0.1" value="2.0" /><strong id="q11-kv">2.0 ×</strong></label>
+          </div>
+          <div class="readout" id="q11-readout"></div>
+        </div>
+        <div class="sop-box">
+          <strong>工业界硬核常识（方块电阻 Sheet Resistance）：</strong>只要是厚度均匀的二维薄导电膜（如手机屏幕 ITO 导电玻璃、芯片金属布线），把任意形状的薄膜在平面内等比缩放任意倍（接触电极也同步缩放），电阻严格不变！因为长宽同比变化抵消，电阻只取决于材料厚度比 <math><msub><mi>R</mi><mo>□</mo></msub><mo>=</mo><mfrac><mi>ρ</mi><mi>h</mi></mfrac></math> 和几何形状！
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q12 ==================== -->
+    <article class="prob-card" id="q12">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 12 题 · 双原子分子振动自由度阶跃激发 + 矩形热机循环效率（15 分神题！）</h3>
+          <div class="badges">
+            <span class="badge b-blue">必做计算题 · 15 分</span>
+            <span class="badge b-purple">热力学循环 · 自由度冻结与激发</span>
+            <span class="badge b-green">官方答案：η = 1/18 ≈ 5.6%</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q12">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          某种双原子分子理想气体，其振动自由度在温度 <math><mi>T</mi><mo>&lt;</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math> 时未被激发，在 <math><mi>T</mi><mo>≥</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math> 时即被激发。<math><mi>ν</mi></math> 摩尔的此种气体经历顺时针矩形循环过程 <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mi>A</mi></math>（<math><mi>A</mi><mo>→</mo><mi>B</mi></math> 等容升温，<math><mi>B</mi><mo>→</mo><mi>C</mi></math> 等压膨胀，<math><mi>C</mi><mo>→</mo><mi>D</mi></math> 等容降温，<math><mi>D</mi><mo>→</mo><mi>A</mi></math> 等压压缩），已知 <math><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math> 处温度分别为 <math><msub><mi>T</mi><mn>0</mn></msub><mo>,</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub><mo>,</mo><mn>3</mn><msub><mi>T</mi><mn>0</mn></msub></math>。<br/>
+          （1）画出循环过程中气体内能 <math><mi>U</mi></math> 随温度 <math><mi>T</mi></math> 的变化曲线（<math><mi>U</mi></math> 的单位取 <math><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math>）；<br/>
+          （2）计算循环效率 <math><mi>η</mi></math>。
+          <div class="radar">🎯 审题抓手：双原子分子平时像刚性哑铃（3 平动 + 2 转动 = <strong>5 个自由度</strong>，<math><msub><mi>C</mi><mrow><mi>V</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mn>5</mn><mn>2</mn></mfrac><mi>R</mi></math>）；一旦温度跨过阈值 <math><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math>，两原子之间的“弹簧”开始剧烈振动，多出 1 振动动能 + 1 振动势能 = <strong>2 个自由度</strong>（总数变成 <strong>7 个自由度</strong>，<math><msub><mi>C</mi><mrow><mi>V</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>=</mo><mfrac><mn>7</mn><mn>2</mn></mfrac><mi>R</mi></math>）！所以在 <math><mi>T</mi><mo>=</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math> 处内能会出现<strong>像相变一样的竖直阶跃跳变</strong>！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>先把 A、B、C、D、E 五个关键状态点算清楚！</div>
+        <div class="derive-box">
+          <p>设 <math><mi>A</mi></math> 点状态为 <math><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.15em"/><msub><mi>V</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.15em"/><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo></math>，顺着理想气体状态方程 <math><mi>p</mi><mi>V</mi><mo>=</mo><mi>ν</mi><mi>R</mi><mi>T</mi></math> 绕一圈：</p>
+          <ul>
+            <li><strong><math><mi>A</mi><mo>→</mo><mi>B</mi></math>（等容 <math><msub><mi>V</mi><mn>1</mn></msub></math>）：</strong>温度 <math><msub><mi>T</mi><mn>0</mn></msub><mo>→</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math>，故压强翻倍为 <math><msub><mi>p</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><msub><mi>p</mi><mn>1</mn></msub></math>！在刚到 <math><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math> 时发生激发跃变：<math><msub><mi>B</mi><mn>1</mn></msub><mo>(</mo><mn>5</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo><mo>→</mo><msub><mi>B</mi><mn>2</mn></msub><mo>(</mo><mn>7</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo></math>！</li>
+            <li><strong><math><mi>B</mi><mo>→</mo><mi>C</mi></math>（等压 <math><mn>2</mn><msub><mi>p</mi><mn>1</mn></msub></math>）：</strong>温度 <math><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub><mo>→</mo><mn>3</mn><msub><mi>T</mi><mn>0</mn></msub></math>，故体积变为 <math><msub><mi>V</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub></math>！</li>
+            <li><strong><math><mi>C</mi><mo>→</mo><mi>D</mi></math>（等容 <math><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub></math>）：</strong>压强从 <math><mn>2</mn><msub><mi>p</mi><mn>1</mn></msub></math> 降回 <math><msub><mi>p</mi><mn>1</mn></msub></math>，温度随之从 <math><mn>3</mn><msub><mi>T</mi><mn>0</mn></msub></math> 降到 <strong><math><msub><mi>T</mi><mi>D</mi></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>T</mi><mn>0</mn></msub></math></strong>！半路上在 <math><msub><mi>p</mi><mi>E</mi></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msub><mi>p</mi><mn>1</mn></msub></math> 处恰好穿过临界温度 <math><msub><mi>T</mi><mi>E</mi></msub><mo>=</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math>，内能从 <math><msub><mi>E</mi><mn>1</mn></msub><mo>(</mo><mn>7</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo></math> 垂直跌落到 <math><msub><mi>E</mi><mn>2</mn></msub><mo>(</mo><mn>5</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo></math>！</li>
+          </ul>
+          <p>于是内能函数 <math><mi>U</mi><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mi>ν</mi><msub><mi>C</mi><mrow><mi>V</mi><mo>,</mo><mi>m</mi></mrow></msub><mi>T</mi></math> 在各关键点的数值（以 <math><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math> 为单位）：<math><mi>A</mi><mo>=</mo><mn>2.5</mn></math>，<math><mi>D</mi><mo>=</mo><mn>3.75</mn></math>，<math><msub><mi>B</mi><mn>1</mn></msub><mo>/</mo><msub><mi>E</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn></math>，<math><msub><mi>B</mi><mn>2</mn></msub><mo>/</mo><msub><mi>E</mi><mn>1</mn></msub><mo>=</mo><mn>7</mn></math>，<math><mi>C</mi><mo>=</mo><mn>10.5</mn></math>。</p>
+          <div class="warn-box">
+            <strong>🔍 官方解答图 2 小笔误提醒：</strong>原 PDF 第 2 页题解图 2 纵坐标标成了 <code>U/νRT</code>，实际上从数值 <code>2.5, 3.75, 5, 7, 10.5</code> 看，分母应是固定常量 <strong><code>νRT₀</code></strong>（少印了下标 <code>0</code>）！你画图时写 <strong><math><mfrac><mi>U</mi><mrow><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></mrow></mfrac></math></strong> 最标准！
+          </div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>互动模拟器：p-V 矩形循环 &amp; U-T 阶跃折线实时双图联动！</div>
+        <div class="viz-box">
+          <div class="viz-top">
+            <span class="viz-title">🎛️ 点击任意过程，直观追踪吸放热、振动跃变潜热与净功！</span>
+            <div>
+              <button class="btn-sm active" data-q12p="all">全循环概览</button>
+              <button class="btn-sm" data-q12p="AB">A→B 等容吸热</button>
+              <button class="btn-sm" data-q12p="BC">B→C 等压膨胀</button>
+              <button class="btn-sm" data-q12p="CD">C→D 等容放热</button>
+              <button class="btn-sm" data-q12p="DA">D→A 等压压缩</button>
+            </div>
+          </div>
+          <canvas id="cv-q12" width="700" height="245"></canvas>
+          <div class="readout" id="q12-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">4</span>逐段算吸放热 + 面积法 2 秒验算效率！</div>
+        <div class="step-box">
+          <p>记住迈耶公式 <math><msub><mi>C</mi><mrow><mi>p</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>V</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>+</mo><mi>R</mi></math>：高温区（<math><mi>T</mi><mo>≥</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math>）<math><msubsup><mi>C</mi><mrow><mi>p</mi><mo>,</mo><mi>m</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mi>R</mi></math>；低温区（<math><mi>T</mi><mo>&lt;</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub></math>）<math><msubsup><mi>C</mi><mrow><mi>p</mi><mo>,</mo><mi>m</mi></mrow><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msubsup><mo>=</mo><mfrac><mn>7</mn><mn>2</mn></mfrac><mi>R</mi></math>。</p>
+          <ul>
+            <li><strong>总吸热（<math><mi>A</mi><mo>→</mo><mi>B</mi></math> 与 <math><mi>B</mi><mo>→</mo><mi>C</mi></math>）：</strong>
+              <math><msub><mi>Q</mi><mrow><mi>A</mi><mi>B</mi><mtext>吸</mtext></mrow></msub><mo>=</mo><msub><mi>U</mi><msub><mi>B</mi><mn>2</mn></msub></msub><mo>−</mo><msub><mi>U</mi><mi>A</mi></msub><mo>=</mo><mo>(</mo><mn>7</mn><mo>−</mo><mn>2.5</mn><mo>)</mo><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math>（包含 <math><mn>2</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math> 的振动激发跃变热！）；
+              <math><msub><mi>Q</mi><mrow><mi>B</mi><mi>C</mi><mtext>吸</mtext></mrow></msub><mo>=</mo><mi>ν</mi><msubsup><mi>C</mi><mrow><mi>p</mi><mo>,</mo><mi>m</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>(</mo><mn>3</mn><msub><mi>T</mi><mn>0</mn></msub><mo>−</mo><mn>2</mn><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math> ⇒ <strong><math><msub><mi>Q</mi><mtext>吸</mtext></msub><mo>=</mo><mn>9</mn><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math></strong>！</li>
+            <li><strong>总放热（<math><mi>C</mi><mo>→</mo><mi>D</mi></math> 与 <math><mi>D</mi><mo>→</mo><mi>A</mi></math>）：</strong>
+              <math><msub><mi>Q</mi><mrow><mi>C</mi><mi>D</mi><mtext>放</mtext></mrow></msub><mo>=</mo><msub><mi>U</mi><mi>C</mi></msub><mo>−</mo><msub><mi>U</mi><mi>D</mi></msub><mo>=</mo><mo>(</mo><mn>10.5</mn><mo>−</mo><mn>3.75</mn><mo>)</mo><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>27</mn><mn>4</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math>；
+              <math><msub><mi>Q</mi><mrow><mi>D</mi><mi>A</mi><mtext>放</mtext></mrow></msub><mo>=</mo><mi>ν</mi><msubsup><mi>C</mi><mrow><mi>p</mi><mo>,</mo><mi>m</mi></mrow><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msubsup><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>T</mi><mn>0</mn></msub><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>7</mn><mn>4</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math> ⇒ <strong><math><msub><mi>Q</mi><mtext>放</mtext></msub><mo>=</mo><mfrac><mn>34</mn><mn>4</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>17</mn><mn>2</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math></strong>！</li>
+            <li><strong>循环效率 + 面积秒验：</strong><math><mi>p</mi><mo>−</mo><mi>V</mi></math> 矩形面积即净功 <math><msub><mi>W</mi><mtext>净</mtext></msub><mo>=</mo><mo>(</mo><mn>2</mn><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo>)</mo><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ν</mi><mi>R</mi><msub><mi>T</mi><mn>0</mn></msub></math>，恰好等于 <math><msub><mi>Q</mi><mtext>吸</mtext></msub><mo>−</mo><msub><mi>Q</mi><mtext>放</mtext></msub></math>！</li>
+          </ul>
+          <div class="math-line">
+            <math><mi>η</mi><mo>=</mo><mfrac><msub><mi>W</mi><mtext>净</mtext></msub><msub><mi>Q</mi><mtext>吸</mtext></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>Q</mi><mtext>放</mtext></msub><msub><mi>Q</mi><mtext>吸</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>18</mn></mfrac><mo>≈</mo><mn>5.6</mn><mo>%</mo></math>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q13 ==================== -->
+    <article class="prob-card" id="q13">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 13 题 · 三球细杆沿墙下滑离墙判据：为什么永远在 arccos(2/3) ≈ 48.2° 离墙？</h3>
+          <div class="badges">
+            <span class="badge b-blue">必做计算题 · 15 分</span>
+            <span class="badge b-purple">质点系动力学 · 水平动量极大值法</span>
+            <span class="badge b-green">官方答案：会离开墙面 ； φ = arccos(2/3) ≈ 48.2°</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q13">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          轻细杆 <math><mi>A</mi><mi>C</mi><mi>B</mi></math>（长 <math><mn>2</mn><mi>l</mi></math>）的 <math><mi>A</mi></math> 端靠在竖直光滑墙面上，<math><mi>B</mi></math> 端落在光滑水平地面上，<math><mi>A</mi></math> 端、<math><mi>B</mi></math> 端和杆中点 <math><mi>C</mi></math> 处各固定一个质量为 <math><mi>m</mi></math> 的小球。开始时杆与墙夹角 <math><mi>φ</mi><mo>=</mo><mn>0</mn></math> 静止，受微小扰动后下滑。<math><mi>B</mi></math> 端受约束不会离开地面，<math><mi>A</mi></math> 端可离开墙面。试问在 <math><mi>A</mi></math> 端未达墙底 <math><mi>O</mi></math> 之前是否会离开墙面？若会，求离墙时的夹角 <math><mi>φ</mi></math>。
+          <div class="radar">🎯 审题抓手：看到<strong>“杆靠墙下滑问何时离墙”</strong>，千万别傻傻列 6 个未知内力方程硬算支持力 <math><mi>N</mi></math>！用<strong>“水平总动量极大值大法”</strong>：水平方向只有墙的推力 <math><mi>N</mi></math> 能让系统向右加速，所以 <strong><math><mi>N</mi><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>P</mi><mi>x</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="0.4em"/><mo>⟺</mo><mspace width="0.4em"/><msub><mi>P</mi><mi>x</mi></msub><mo>(</mo><mi>φ</mi><mo>)</mo></math> 取极大值</strong>！2 分钟直接秒杀！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>互动模拟器：拖动或播放倾角 φ，亲眼看墙推力 N 归零离墙的瞬间！</div>
+        <div class="viz-box">
+          <div class="viz-top">
+            <span class="viz-title">🎛️ 三球细杆沿墙下滑姿态 + 水平总动量 P<sub>x</sub>(φ) 峰值离墙演示</span>
+            <button class="btn-sm" id="q13-play">▶ 播放下滑动画</button>
+          </div>
+          <canvas id="cv-q13" width="700" height="250"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">杆与墙夹角 φ：<input id="q13-phi" type="range" min="1" max="85" step="0.5" value="25" /><strong id="q13-phiv">25.0°</strong></label>
+          </div>
+          <div class="readout" id="q13-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>零跳步满分推导（坐标求导法 + 极大值两套算法）</div>
+        <div class="step-box">
+          <p><strong>① 第一步：找三球速度关系（坐标求导，绝对零懵圈！）：</strong></p>
+          <p>以墙脚 <math><mi>O</mi></math> 为原点，<math><mi>A</mi></math> 未离墙时各球坐标：<math><msub><mi>y</mi><mi>A</mi></msub><mo>=</mo><mn>2</mn><mi>l</mi><mi>cos</mi><mi>φ</mi></math>，<math><msub><mi>x</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mi>l</mi><mi>sin</mi><mi>φ</mi></math>，中点 <math><msub><mi>x</mi><mi>C</mi></msub><mo>=</mo><mi>l</mi><mi>sin</mi><mi>φ</mi></math>、<math><msub><mi>y</mi><mi>C</mi></msub><mo>=</mo><mi>l</mi><mi>cos</mi><mi>φ</mi></math>。对时间求导：</p>
+          <div class="math-line">
+            <math><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>2</mn><mi>l</mi><mi>sin</mi><mi>φ</mi><mspace width="0.1em"/><mover><mi>φ</mi><mo>˙</mo></mover><mspace width="0.8em"/>;<mspace width="0.8em"/><msub><mi>v</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mi>l</mi><mi>cos</mi><mi>φ</mi><mspace width="0.1em"/><mover><mi>φ</mi><mo>˙</mo></mover><mspace width="0.8em"/>;<mspace width="0.8em"/><msub><mi>v</mi><mrow><mi>C</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>v</mi><mi>B</mi></msub><mo>,</mo><mspace width="0.3em"/><msub><mi>v</mi><mrow><mi>C</mi><mi>y</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>v</mi><mi>A</mi></msub><mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/><msubsup><mi>v</mi><mi>C</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>(</mo><msubsup><mi>v</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>)</mo></math>
+          </div>
+          <p>同时立刻看出 <math><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><msub><mi>v</mi><mi>B</mi></msub><mi>tan</mi><mi>φ</mi></math>，故 <math><msubsup><mi>v</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mn>2</mn></msup><mi>φ</mi><mo>)</mo><mo>=</mo><mfrac><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>φ</mi></mrow></mfrac></math>！</p>
+          <p><strong>② 第二步：系统机械能守恒（光滑无摩擦）：</strong><math><mi>A</mi></math> 降 <math><mn>2</mn><mi>l</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mi>φ</mi><mo>)</mo></math>，<math><mi>C</mi></math> 降 <math><mi>l</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mi>φ</mi><mo>)</mo></math>：</p>
+          <div class="math-line">
+            <math><mn>3</mn><mi>m</mi><mi>g</mi><mi>l</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mi>φ</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><mo>(</mo><msubsup><mi>v</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>C</mi><mn>2</mn></msubsup><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mi>m</mi><mo>(</mo><msubsup><mi>v</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>)</mo><mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/><msubsup><mi>v</mi><mi>B</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>24</mn><mn>5</mn></mfrac><mi>g</mi><mi>l</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mi>φ</mi><mo>)</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>φ</mi></math>
+          </div>
+          <p><strong>③ 第三步：水平总动量 <math><msub><mi>P</mi><mi>x</mi></msub></math> 极大值锁死离墙角！</strong><br/>
+          未离墙时 <math><mi>A</mi></math> 无水平速度，系统水平向右总动量 <math><msub><mi>P</mi><mi>x</mi></msub><mo>=</mo><mi>m</mi><msub><mi>v</mi><mi>B</mi></msub><mo>+</mo><mi>m</mi><msub><mi>v</mi><mrow><mi>C</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>m</mi><msub><mi>v</mi><mi>B</mi></msub><mo>∝</mo><msqrt><mo>(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mi>φ</mi><mo>)</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>φ</mi></msqrt></math>。在 <math><mi>φ</mi><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo>)</mo></math> 内它从 0 先增后减，存在唯一极大值！由于墙只能向右推（<math><mi>N</mi><mo>=</mo><mfrac><mrow><mi>d</mi><msub><mi>P</mi><mi>x</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>≥</mo><mn>0</mn></math>），无法把杆往回拉，因此在 <strong><math><msub><mi>P</mi><mi>x</mi></msub></math> 达到极大值瞬间 <math><mi>N</mi><mo>=</mo><mn>0</mn></math>，<math><mi>A</mi></math> 端必离开墙面！</strong></p>
+          <p>令 <math><mi>u</mi><mo>=</mo><mi>cos</mi><mi>φ</mi></math>，求 <math><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo>)</mo><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>3</mn></msup></math> 的极大值（直接求导 1 秒出！）：</p>
+          <div class="math-line">
+            <math><msup><mi>f</mi><mo>'</mo></msup><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>u</mi><mo>−</mo><mn>3</mn><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mi>u</mi><mo>(</mo><mn>2</mn><mo>−</mo><mn>3</mn><mi>u</mi><mo>)</mo><mo>=</mo><mn>0</mn><mspace width="0.6em"/><mo>⟹</mo><mspace width="0.6em"/><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mspace width="0.6em"/><mo>⟹</mo><mspace width="0.6em"/><mi>φ</mi><mo>=</mo><mi>arccos</mi><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>≈</mo><mn>48.2</mn><mo>°</mo></math>
+          </div>
+        </div>
+        <div class="sop-box">
+          <strong>物理惊叹号（普适离墙常数）：</strong>不管是三个球、两个球还是均匀细杆，只要初始贴墙竖直（<math><mi>φ</mi><mo>=</mo><mn>0</mn></math>）光滑下滑，离墙夹角永远是 <strong><math><mi>arccos</mi><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>≈</mo><mn>48.2</mn><mo>°</mo></math></strong>！如果初始就倾斜了一个角度 <math><msub><mi>φ</mi><mn>0</mn></msub></math> 才释放，把 <math><mn>1</mn></math> 换成 <math><mi>cos</mi><msub><mi>φ</mi><mn>0</mn></msub></math>，离墙角就变成 <strong><math><mi>cos</mi><mi>φ</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>cos</mi><msub><mi>φ</mi><mn>0</mn></msub></math></strong>！
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q14 ==================== -->
+    <article class="prob-card" id="q14">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 14 题 · 连续非均匀折射率介质光线轨迹：斯涅尔定律 + 换元积分出双曲线！</h3>
+          <div class="badges">
+            <span class="badge b-blue">必做计算题 · 15 分</span>
+            <span class="badge b-purple">几何光学 · 梯度折射率光线积分</span>
+            <span class="badge b-green">官方答案：α = √3/4 ； x²/(A₀/2)² − y²/(A₀/4)² = 1</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q14">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          在 <math><mi>O</mi><mo>−</mo><mi>x</mi><mi>y</mi></math> 平面内，光线从 <math><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac><msub><mi>A</mi><mn>0</mn></msub></math> 点由右上方斜射进入介质，入射方向与 <math><mi>y</mi></math> 轴夹角 <math><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mn>60</mn><mo>°</mo></math>。介质折射率 <math><mi>n</mi></math> 仅随 <math><mi>y</mi></math> 变化：<math><mi>n</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>α</mi><msub><mi>n</mi><mn>0</mn></msub><msqrt><mfrac><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mn>5</mn></msqrt></math>，其中 <math><msub><mi>n</mi><mn>0</mn></msub></math> 为 <math><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub></math> 处折射率。试求 <math><mi>α</mi></math> 值和在 <math><mi>y</mi><mo>&gt;</mo><mn>0</mn></math> 区域内的光线方程 <math><mi>y</mi><mo>~</mo><mi>x</mi></math>。
+          <div class="radar">🎯 审题抓手：凡是看到<strong>“折射率只随高度 <math><mi>y</mi></math> 变化（类似海市蜃楼）+ 求弯曲光线方程”</strong>，无脑执行 3 步铁律 SOP：① 水平分层 ⇒ <strong><math><mi>n</mi><mo>(</mo><mi>y</mi><mo>)</mo><mi>sin</mi><mi>θ</mi><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>sin</mi><msub><mi>θ</mi><mn>0</mn></msub></math></strong>；② 把斜率转成三角函数 <strong><math><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>cot</mi><mi>θ</mi><mo>=</mo><msqrt><mfrac><mn>1</mn><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>θ</mi></mrow></mfrac><mo>−</mo><mn>1</mn></msqrt></math></strong>；③ 分离变量两边积分！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>互动模拟器：拖动光线进度，亲眼验证每一处 n(y)sinθ 恒为常数！</div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 梯度折射率介质 n(y) 弯曲光线（精确双曲线）实时追踪</span></div>
+          <canvas id="cv-q14" width="700" height="240"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">光线当前高度 y/A₀：<input id="q14-y" type="range" min="0.02" max="0.55" step="0.01" value="0.43" /><strong id="q14-yv">0.43 A₀</strong></label>
+          </div>
+          <div class="readout" id="q14-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>零跳步精解（代换积分像丝绸一样顺滑！）</div>
+        <div class="step-box">
+          <p><strong>（1）求 <math><mi>α</mi></math>：</strong>将 <math><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac><msub><mi>A</mi><mn>0</mn></msub></math>（即 <math><mn>16</mn><msubsup><mi>y</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>3</mn><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup></math>）代入 <math><mi>n</mi><mo>(</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub></math>：</p>
+          <div class="math-line">
+            <math><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mi>α</mi><msub><mi>n</mi><mn>0</mn></msub><msqrt><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mn>5</mn></msqrt><mo>=</mo><mi>α</mi><msub><mi>n</mi><mn>0</mn></msub><mfrac><mn>4</mn><msqrt><mn>3</mn></msqrt></mfrac><mspace width="0.8em"/><mo>⟹</mo><mspace width="0.8em"/><mi>α</mi><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac></math>
+          </div>
+          <p><strong>（2）连续斯涅尔定律 + 微分方程：</strong>把介质看作无数层极薄水平平板叠在一起，每层法线都平行于 <math><mi>y</mi></math> 轴，故全程 <math><mi>n</mi><mo>(</mo><mi>y</mi><mo>)</mo><mi>sin</mi><mi>θ</mi><mo>=</mo><msub><mi>n</mi><mn>0</mn></msub><mi>sin</mi><mn>60</mn><mo>°</mo><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><msub><mi>n</mi><mn>0</mn></msub></math>：</p>
+          <div class="math-line">
+            <math><mi>sin</mi><mi>θ</mi><mo>=</mo><mfrac><mrow><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac><msub><mi>n</mi><mn>0</mn></msub></mrow><mrow><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac><msub><mi>n</mi><mn>0</mn></msub><msqrt><mfrac><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mn>5</mn></msqrt></mrow></mfrac><mo>=</mo><mfrac><mn>8</mn><msqrt><mfrac><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>y</mi><mn>2</mn></msup></mfrac><mo>+</mo><mn>80</mn></msqrt></mfrac><mspace width="0.6em"/><mo>⟹</mo><mspace width="0.6em"/><msup><mrow><mo>(</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>cot</mi><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>θ</mi></mrow></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mfrac><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mn>64</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mrow><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>64</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac></math>
+          </div>
+          <p>第一象限光线斜率为正（<math><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>&gt;</mo><mn>0</mn></math>），开方并分离变量得 <math><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mi>y</mi></mrow><msqrt><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></msqrt></mfrac><mi>d</mi><mi>y</mi></math>。</p>
+          <p><strong>神级换元：</strong>令 <math><mi>u</mi><mo>=</mo><msqrt><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></msqrt></math>，则 <math><mn>2</mn><mi>u</mi><mspace width="0.1em"/><mi>d</mi><mi>u</mi><mo>=</mo><mn>32</mn><mi>y</mi><mspace width="0.1em"/><mi>d</mi><mi>y</mi><mo>⇒</mo><mn>8</mn><mi>y</mi><mspace width="0.1em"/><mi>d</mi><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>u</mi><mspace width="0.1em"/><mi>d</mi><mi>u</mi></math>！代入直接约掉 <math><mi>u</mi></math> 变成 <math><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mi>u</mi></math>！初值 <math><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><msqrt><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>3</mn><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup></msqrt><mo>=</mo><mn>2</mn><msub><mi>A</mi><mn>0</mn></msub></math>：</p>
+          <div class="math-line">
+            <math><mi>x</mi><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mi>u</mi><mo>−</mo><mn>2</mn><msub><mi>A</mi><mn>0</mn></msub><mo>)</mo><mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/><mn>2</mn><mi>x</mi><mo>=</mo><mi>u</mi><mo>=</mo><msqrt><msubsup><mi>A</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>16</mn><msup><mi>y</mi><mn>2</mn></msup></msqrt><mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/><mfrac><msup><mi>x</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>/</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><msup><mi>y</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>/</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn></math>
+          </div>
+          <p>光线轨迹正是一支标准的<strong>双曲线</strong>（在 <math><mi>y</mi><mo>&gt;</mo><mn>0</mn></math> 第一象限内，趋近 <math><mi>x</mi></math> 轴时于 <math><mo>(</mo><mfrac><msub><mi>A</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>,</mo><mspace width="0.15em"/><mn>0</mn><mo>)</mo></math> 处垂直扎入）！</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q15 ==================== -->
+    <article class="prob-card" id="q15">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 15 题 · 相对论恒切向力圆环运动：双曲运动 + 绕环一周平均弹力 N̄（20 分压轴！）</h3>
+          <div class="badges">
+            <span class="badge b-blue">限做计算题 · 20 分</span>
+            <span class="badge b-purple">相对论动力学 · 换元积分</span>
+            <span class="badge b-green">官方答案：σ = N̄/F ≈ 3.73</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q15">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          题目先给出相对论直线恒力 <math><mi>F</mi></math> 作用下的两式：<math><mi>F</mi><mi>x</mi><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup></mrow><msqrt><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mfrac><mo>−</mo><msub><mi>m</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup></math>（A）与 <math><mi>F</mi><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>0</mn></msub><mi>u</mi></mrow><msqrt><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mfrac></math>（B），引入简化常量 <math><mi>α</mi><mo>=</mo><mfrac><mi>F</mi><mrow><msub><mi>m</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></math>：<br/>
+          （1）求 <math><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>、<math><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> 及 <math><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>（结果不含 <math><msub><mi>m</mi><mn>0</mn></msub><mo>,</mo><mi>F</mi></math>）；<br/>
+          （2）无重力惯性系中有一半径 <math><mi>R</mi></math> 的固定光滑圆环，静质量 <math><msub><mi>m</mi><mn>0</mn></msub></math> 小球从静止起在大小恒为 <math><mi>F</mi></math>、方向始终沿切线的力作用下贴内壁绕一周回到起点（路程 <math><mn>2</mn><mi>π</mi><mi>R</mi></math>），求环壁弹力 <math><mi>N</mi></math> 的时间平均值 <math><mover><mi>N</mi><mo>¯</mo></mover></math>；再令 <math><mi>α</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>π</mi><mi>R</mi></mrow></mfrac></math>，求比值 <math><mi>σ</mi><mo>=</mo><mfrac><mover><mi>N</mi><mo>¯</mo></mover><mi>F</mi></mfrac></math>（附积分公式 <math><mo>∫</mo><msqrt><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt><mspace width="0.1em"/><mi>d</mi><mi>γ</mi><mo>=</mo><mfrac><mi>γ</mi><mn>2</mn></mfrac><msqrt><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ln</mi><mo>(</mo><mi>γ</mi><mo>+</mo><msqrt><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt><mo>)</mo><mo>+</mo><mi>C</mi></math>）。
+          <div class="radar">🎯 审题抓手：第（1）问是送你的脚手架，因为圆环内壁光滑、法向弹力 <math><mi>N</mi></math> <strong>永远垂直于速度不做功</strong>，所以把圆环拉直成弧长坐标 <math><mi>x</mi></math>，切向动能定理和切向冲量动量定理与第（1）问<strong>一模一样</strong>！而且记住最爽捷径：直接用洛伦兹因子 <strong><math><mi>γ</mi><mo>=</mo><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt><mo>=</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>x</mi></math></strong> 一步换元，省掉官方的两次反复换元！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>互动模拟器：相对论 vs 牛顿经典圆环运动（速度封顶 c 与弹力飙升！）</div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 相对论切向恒力绕环一周：速度 u(t)/c 与弹力 N(t)/F 曲线（含均值 σ=3.73）</span></div>
+          <canvas id="cv-q15" width="700" height="245"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">无量纲推力 απR（原题=1.0）：<input id="q15-a" type="range" min="0.2" max="2.5" step="0.1" value="1.0" /><strong id="q15-av">1.0（γ_末 = 3.0）</strong></label>
+          </div>
+          <div class="readout" id="q15-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>零跳步超丝滑精解（一次换元直达答案！）</div>
+        <div class="step-box">
+          <p><strong>（1）解直线相对论恒力（引入 <math><mi>γ</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>/</mo><msup><mi>c</mi><mn>2</mn></msup></msqrt></mfrac></math> 瞬间清醒！）：</strong></p>
+          <ul>
+            <li>由（A）式除以 <math><msub><mi>m</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup></math>：<math><mi>γ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>x</mi></math> ⇒ <math><mfrac><msup><mi>u</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><msup><mi>γ</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>α</mi><mi>x</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>α</mi><mi>x</mi><mo>)</mo></mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup></mfrac></math> ⇒ <strong><math><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><msqrt><mi>α</mi><mi>x</mi><mo>(</mo><mn>2</mn><mo>+</mo><mi>α</mi><mi>x</mi><mo>)</mo></msqrt><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mi>x</mi></mrow></mfrac><mi>c</mi></math></strong>；</li>
+            <li>由（B）式除以 <math><msub><mi>m</mi><mn>0</mn></msub><mi>c</mi></math>：<math><mi>γ</mi><mfrac><mi>u</mi><mi>c</mi></mfrac><mo>=</mo><mi>α</mi><mi>c</mi><mi>t</mi></math>。因为 <math><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mi>γ</mi><mfrac><mi>u</mi><mi>c</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>≡</mo><mn>1</mn></math>，立刻得到 <strong><math><mi>γ</mi><mo>=</mo><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt></math></strong>！一除得 <strong><math><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>α</mi><msup><mi>c</mi><mn>2</mn></msup><mi>t</mi></mrow><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt></mfrac></math></strong>；</li>
+            <li>令两个 <math><mi>γ</mi></math> 相等：<math><mn>1</mn><mo>+</mo><mi>α</mi><mi>x</mi><mo>=</mo><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt></math> ⇒ <strong><math><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mi>α</mi></mfrac><mo>(</mo><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt><mo>−</mo><mn>1</mn><mo>)</mo></math></strong>，反解得 <math><mi>t</mi><mo>=</mo><msqrt><mfrac><mrow><mo>(</mo><mn>2</mn><mo>+</mo><mi>α</mi><mi>x</mi><mo>)</mo><mi>x</mi></mrow><mrow><mi>α</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></msqrt></math>！</li>
+          </ul>
+          <p><strong>（2）求圆环法向弹力时间平均值 <math><mover><mi>N</mi><mo>¯</mo></mover></math>：</strong><br/>
+          相对论法向牛顿第二定律：<math><mi>N</mi><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>u</mi><mn>2</mn></msup></mrow><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mi>m</mi><mi>u</mi><mo>)</mo><mi>u</mi></mrow><mi>R</mi></mfrac></math>（其中动质量 <math><mi>m</mi><mo>=</mo><mi>γ</mi><msub><mi>m</mi><mn>0</mn></msub></math>，且切向动量满足 <math><mi>m</mi><mi>u</mi><mo>=</mo><mi>F</mi><mi>t</mi></math>！）。代入 <math><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>：</p>
+          <div class="math-line">
+            <math><mover><mi>N</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mfrac><mrow><mi>F</mi><mi>t</mi><mo>⋅</mo><mi>u</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mi>R</mi></mfrac><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mi>α</mi><mi>R</mi><mi>T</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mfrac><mrow><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></mrow><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt></mfrac><mi>d</mi><mi>t</mi></math>
+          </div>
+          <p><strong>⚡ 一键换元大法（直接令 <math><mi>γ</mi><mo>=</mo><msqrt><mn>1</mn><mo>+</mo><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup></msqrt></math>）：</strong><br/>
+          则 <math><msup><mi>α</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></math>，微分 <math><mi>α</mi><mi>c</mi><mspace width="0.1em"/><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mi>γ</mi><mspace width="0.1em"/><mi>d</mi><mi>γ</mi></mrow><msqrt><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt></mfrac></math>！分子分母瞬间大消元，恰好变成题目白送的积分公式！</p>
+          <div class="math-line">
+            <math><mover><mi>N</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mi>F</mi><mrow><msup><mi>α</mi><mn>2</mn></msup><mi>c</mi><mi>R</mi><mi>T</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>1</mn><msub><mi>γ</mi><mi>T</mi></msub></msubsup><msqrt><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt><mspace width="0.1em"/><mi>d</mi><mi>γ</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mn>2</mn><msup><mi>α</mi><mn>2</mn></msup><mi>c</mi><mi>R</mi><mi>T</mi></mrow></mfrac><mo>[</mo><msub><mi>γ</mi><mi>T</mi></msub><msqrt><msubsup><mi>γ</mi><mi>T</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn></msqrt><mo>−</mo><mi>ln</mi><mo>(</mo><msub><mi>γ</mi><mi>T</mi></msub><mo>+</mo><msqrt><msubsup><mi>γ</mi><mi>T</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn></msqrt><mo>)</mo><mo>]</mo></math>
+          </div>
+          <p><strong>代入 <math><mi>x</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>R</mi></math> 和 <math><mi>α</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>π</mi><mi>R</mi></mrow></mfrac></math>：</strong>瞬间心算三个绝美整数/根号：<math><mi>α</mi><mi>x</mi><mo>=</mo><mn>2</mn><mo>⇒</mo><msub><mi>γ</mi><mi>T</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></math>；<math><mi>α</mi><mi>c</mi><mi>T</mi><mo>=</mo><msqrt><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></math>；<math><mn>2</mn><msup><mi>α</mi><mn>2</mn></msup><mi>c</mi><mi>R</mi><mi>T</mi><mo>=</mo><mn>2</mn><mo>(</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><mo>)</mo><mo>(</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>)</mo><mo>=</mo><mfrac><mrow><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow><mi>π</mi></mfrac></math>！</p>
+          <div class="math-line">
+            <math><mi>σ</mi><mo>=</mo><mfrac><mover><mi>N</mi><mo>¯</mo></mover><mi>F</mi></mfrac><mo>=</mo><mfrac><mi>π</mi><mrow><mn>4</mn><msqrt><mn>2</mn></msqrt></mrow></mfrac><mo>[</mo><mn>6</mn><msqrt><mn>2</mn></msqrt><mo>−</mo><mi>ln</mi><mo>(</mo><mn>3</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>)</mo><mo>]</mo><mo>≈</mo><mn>3.73</mn></math>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q16 ==================== -->
+    <article class="prob-card" id="q16">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 16 题 · 猛推光滑斜木块 + 均匀实心球纯滚动：为什么球会逆天往上滚？</h3>
+          <div class="badges">
+            <span class="badge b-blue">非物理 A 组限做 · 20 分</span>
+            <span class="badge b-purple">非惯性系 + 刚体纯滚动</span>
+            <span class="badge b-green">官方答案：g tanφ ； a_M(2)=[14(M+m)gtanφ−5mgsinφcosφ]/(7M+5msin²φ+2m) ； 向上滚动</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q16">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          光滑水平面上有一个质量为 <math><mi>M</mi></math>、倾角为 <math><mi>φ</mi></math> 的斜木块，斜面上有一个质量为 <math><mi>m</mi></math>、半径不可忽略的均匀实心小球（<math><mi>I</mi><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mi>m</mi><msup><mi>R</mi><mn>2</mn></msup></math>）。初始静止，在木块左侧施加水平向右恒推力 <math><mi>F</mi></math>，使木块向右平动，球与斜面间无相对滑动（纯滚动）。<br/>
+          （1）若小球相对斜面恰好静止，求木块向右的平动加速度 <math><msub><mi>a</mi><mi>M</mi></msub><mo>(</mo><mn>1</mn><mo>)</mo></math>；<br/>
+          （2）将（1）问对应推力记为 <math><msub><mi>F</mi><mn>0</mn></msub></math>，改取推力为 <math><mi>F</mi><mo>=</mo><mn>2</mn><msub><mi>F</mi><mn>0</mn></msub></math>，求木块向右的加速度 <math><msub><mi>a</mi><mi>M</mi></msub><mo>(</mo><mn>2</mn><mo>)</mo></math>，并判定小球沿斜面<strong>向下</strong>还是<strong>向上</strong>滚动（答案不含 <math><msub><mi>F</mi><mn>0</mn></msub></math>）。
+          <div class="radar">🎯 审题抓手：两个体系的完美分工——<strong>木块 <math><mi>M</mi></math> 用地面惯性系</strong>，<strong>小球 <math><mi>m</mi></math> 用木块非惯性系</strong>（加一个水平向左的惯性力 <math><mi>m</mi><msub><mi>a</mi><mi>M</mi></msub></math>！）。记住实心球纯滚动黄金关系 <strong><math><mi>f</mi><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mi>m</mi><msub><mi>a</mi><mi>m</mi></msub></math></strong>，4 个方程 3 行消元直接横扫！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>互动模拟器：拖动推力 F/F₀，亲眼看小球悬停、下滚与“逆天上滚”！</div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ 加速斜木块 + 实心球纯滚动实时动力学仿真（F=F₀ 悬停，F=2F₀ 上滚！）</span></div>
+          <canvas id="cv-q16" width="700" height="240"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">推力倍率 F/F₀：<input id="q16-f" type="range" min="0" max="3" step="0.1" value="2.0" /><strong id="q16-fv">2.0 F₀（原题第2问）</strong></label>
+            <label class="ctrl-group">斜面倾角 φ：<input id="q16-p" type="range" min="15" max="60" step="1" value="30" /><strong id="q16-pv">30°</strong></label>
+          </div>
+          <div class="readout" id="q16-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>四方程零跳步精解（比官方少绕一半弯路！）</div>
+        <div class="step-box">
+          <p><strong>建立 4 条基本方程：</strong>规定 <math><msub><mi>a</mi><mi>M</mi></msub></math> 水平向右为正，小球相对斜面加速度 <math><msub><mi>a</mi><mi>m</mi></msub></math> 沿斜面向下为正，斜面给小球的静摩擦力 <math><mi>f</mi></math> 沿斜面向上为正：</p>
+          <div class="math-line">
+            <math><mo>(</mo><mn>1</mn><mo>)</mo><mspace width="0.4em"/><mtext>木块(地面系)：</mtext><mi>F</mi><mo>+</mo><mi>f</mi><mi>cos</mi><mi>φ</mi><mo>−</mo><mi>N</mi><mi>sin</mi><mi>φ</mi><mo>=</mo><mi>M</mi><msub><mi>a</mi><mi>M</mi></msub></math>
+          </div>
+          <div class="math-line">
+            <math><mo>(</mo><mn>2</mn><mo>)</mo><mspace width="0.4em"/><mtext>小球沿斜面(M系)：</mtext><mi>m</mi><mi>g</mi><mi>sin</mi><mi>φ</mi><mo>−</mo><mi>f</mi><mo>−</mo><mi>m</mi><msub><mi>a</mi><mi>M</mi></msub><mi>cos</mi><mi>φ</mi><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>m</mi></msub></math>
+          </div>
+          <div class="math-line">
+            <math><mo>(</mo><mn>3</mn><mo>)</mo><mspace width="0.4em"/><mtext>小球垂直斜面(M系)：</mtext><mi>N</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi>cos</mi><mi>φ</mi><mo>+</mo><mi>m</mi><msub><mi>a</mi><mi>M</mi></msub><mi>sin</mi><mi>φ</mi></math>
+          </div>
+          <div class="math-line">
+            <math><mo>(</mo><mn>4</mn><mo>)</mo><mspace width="0.4em"/><mtext>小球绕质心纯滚动：</mtext><mi>f</mi><mi>R</mi><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mi>m</mi><msup><mi>R</mi><mn>2</mn></msup><mi>β</mi><mo>,</mo><mspace width="0.4em"/><msub><mi>a</mi><mi>m</mi></msub><mo>=</mo><mi>β</mi><mi>R</mi><mspace width="0.5em"/><mo>⟹</mo><mspace width="0.5em"/><mi>f</mi><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mi>m</mi><msub><mi>a</mi><mi>m</mi></msub></math>
+          </div>
+          <p><strong>（1）小球相对静止：</strong><math><msub><mi>a</mi><mi>m</mi></msub><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>f</mi><mo>=</mo><mn>0</mn></math>，代入（2）式立得 <strong><math><msub><mi>a</mi><mi>M</mi></msub><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mi>g</mi><mi>tan</mi><mi>φ</mi></math></strong>！整体水平加速，故对应推力 <math><msub><mi>F</mi><mn>0</mn></msub><mo>=</mo><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi><mi>tan</mi><mi>φ</mi></math>。</p>
+          <p><strong>（2）极速消元算 <math><msub><mi>a</mi><mi>M</mi></msub></math> 与 <math><msub><mi>a</mi><mi>m</mi></msub></math>：</strong>将（4）代入（2），一步解出 <math><mfrac><mn>7</mn><mn>5</mn></mfrac><msub><mi>a</mi><mi>m</mi></msub><mo>=</mo><mi>g</mi><mi>sin</mi><mi>φ</mi><mo>−</mo><msub><mi>a</mi><mi>M</mi></msub><mi>cos</mi><mi>φ</mi></math>，于是 <math><mi>f</mi><mo>=</mo><mfrac><mn>2</mn><mn>7</mn></mfrac><mi>m</mi><mo>(</mo><mi>g</mi><mi>sin</mi><mi>φ</mi><mo>−</mo><msub><mi>a</mi><mi>M</mi></msub><mi>cos</mi><mi>φ</mi><mo>)</mo></math>！把 <math><mi>f</mi></math> 和（3）式 <math><mi>N</mi></math> 一起塞进（1）式，两边乘 7 整理（利用 <math><mn>7</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>φ</mi><mo>+</mo><mn>2</mn><msup><mi>cos</mi><mn>2</mn></msup><mi>φ</mi><mo>=</mo><mn>5</mn><msup><mi>sin</mi><mn>2</mn></msup><mi>φ</mi><mo>+</mo><mn>2</mn></math>）：</p>
+          <div class="math-line">
+            <math><msub><mi>a</mi><mi>M</mi></msub><mo>=</mo><mfrac><mrow><mn>7</mn><mi>F</mi><mo>−</mo><mn>5</mn><mi>m</mi><mi>g</mi><mi>sin</mi><mi>φ</mi><mi>cos</mi><mi>φ</mi></mrow><mrow><mn>7</mn><mi>M</mi><mo>+</mo><mn>5</mn><mi>m</mi><msup><mi>sin</mi><mn>2</mn></msup><mi>φ</mi><mo>+</mo><mn>2</mn><mi>m</mi></mrow></mfrac><mspace width="0.5em"/><mover><mo>⟹</mo><mrow><mi>F</mi><mo>=</mo><mn>2</mn><msub><mi>F</mi><mn>0</mn></msub></mrow></mover><mspace width="0.5em"/><msub><mi>a</mi><mi>M</mi></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>14</mn><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi><mi>tan</mi><mi>φ</mi><mo>−</mo><mn>5</mn><mi>m</mi><mi>g</mi><mi>sin</mi><mi>φ</mi><mi>cos</mi><mi>φ</mi></mrow><mrow><mn>7</mn><mi>M</mi><mo>+</mo><mn>5</mn><mi>m</mi><msup><mi>sin</mi><mn>2</mn></msup><mi>φ</mi><mo>+</mo><mn>2</mn><mi>m</mi></mrow></mfrac></math>
+          </div>
+          <p>代回求相对加速度 <math><msub><mi>a</mi><mi>m</mi></msub></math>（通分后分子合并干净到令人发指！）：</p>
+          <div class="math-line">
+            <math><msub><mi>a</mi><mi>m</mi></msub><mo>=</mo><mfrac><mn>5</mn><mn>7</mn></mfrac><mo>[</mo><mi>g</mi><mi>sin</mi><mi>φ</mi><mo>−</mo><msub><mi>a</mi><mi>M</mi></msub><mo>(</mo><mn>2</mn><mo>)</mo><mi>cos</mi><mi>φ</mi><mo>]</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mn>5</mn><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi><mi>sin</mi><mi>φ</mi></mrow><mrow><mn>7</mn><mi>M</mi><mo>+</mo><mn>5</mn><mi>m</mi><msup><mi>sin</mi><mn>2</mn></msup><mi>φ</mi><mo>+</mo><mn>2</mn><mi>m</mi></mrow></mfrac><mo>&lt;</mo><mn>0</mn></math>
+          </div>
+          <p>因为我们规定沿斜面向下为正，算出来 <strong><math><msub><mi>a</mi><mi>m</mi></msub><mo>&lt;</mo><mn>0</mn></math></strong>，说明<strong>小球沿斜面向上滚动</strong>！（物理直觉：推力猛增到 <math><mn>2</mn><msub><mi>F</mi><mn>0</mn></msub></math>，木块疯狂向右抢跑，小球向左的惯性力分力干翻了重力下滑分力，硬把小球推着滚上斜坡！）</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q17 ==================== -->
+    <article class="prob-card" id="q17">
+      <div class="prob-header">
+        <div class="prob-title-wrap">
+          <h3>第 17 题 · 电磁感应 RC 竖直导轨滑棒：微分方程全解 + “电容等效质量 B²l²C”奇观！</h3>
+          <div class="badges">
+            <span class="badge b-blue">物理组限做 · 20 分</span>
+            <span class="badge b-purple">电磁感应 · 机电耦合微分方程</span>
+            <span class="badge b-green">官方答案：q=(√(mC)g/2)[t−(RC/2)(1−e^(−2t/RC))] ； v=gt/2+(RCg/4)(1−e^(−2t/RC))</span>
+          </div>
+        </div>
+        <button class="master-btn" data-done="q17">○ 标记为已掌握</button>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">1</span>原题再现 &amp; 小白审题雷达</div>
+        <div class="orig-q">
+          竖直光滑金属导轨顶端串联电容 <math><mi>C</mi></math> 和电阻 <math><mi>R</mi></math>（其余电阻及自感忽略），水平匀强磁场 <math><mover><mi>B</mi><mo>→</mo></mover></math> 垂直导轨平面向里。质量 <math><mi>m</mi></math>、长 <math><mi>l</mi></math> 的导体棒从 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 静止释放（初电容不带电），沿导轨无摩擦竖直向下滑动。特取 <math><mi>B</mi><mo>=</mo><msqrt><mfrac><mi>m</mi><mrow><mi>C</mi><msup><mi>l</mi><mn>2</mn></msup></mrow></mfrac></msqrt></math>，求 <math><mi>t</mi><mo>≥</mo><mn>0</mn></math> 时刻电容器极板电量 <math><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> 和导体棒向下速度 <math><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>（结果中不得出现 <math><mi>B</mi><mo>,</mo><mi>l</mi></math>）。
+          <div class="radar">🎯 审题抓手：先看穿出题人的魔法配数 <strong><math><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup><mi>C</mi><mo>=</mo><mi>m</mi></math></strong>！在纯电阻导轨里导体棒最终匀速（收尾速度），但只要串进一个<strong>电容 <math><mi>C</mi></math></strong>，电路充电电流趋于常数，安培力就只能抵消一部分重力，导体棒最终居然<strong>永远以恒定加速度 <math><mi>a</mi><mo>=</mo><mfrac><mi>g</mi><mn>2</mn></mfrac></math> 无限加速冲向无穷快</strong>！</div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">2</span>互动模拟器：实时观看 v(t) 永不收尾、趋近斜线 gt/2 + RCg/4！</div>
+        <div class="viz-box">
+          <div class="viz-top"><span class="viz-title">🎛️ RC 电磁导轨滑棒动力学曲线：速度 v(t)、充电电流 i(t) 与自由落体对比</span></div>
+          <canvas id="cv-q17" width="700" height="245"></canvas>
+          <div class="controls">
+            <label class="ctrl-group">RC 时间常数：<input id="q17-rc" type="range" min="0.4" max="3.0" step="0.1" value="1.2" /><strong id="q17-rcv">RC = 1.2 s</strong></label>
+          </div>
+          <div class="readout" id="q17-readout"></div>
+        </div>
+      </div>
+      <div class="sec-block">
+        <div class="sec-h"><span class="idx">3</span>零跳步微分方程满分推导（1 阶线性 ODE 爽解！）</div>
+        <div class="step-box">
+          <p><strong>① 列机电双方程（记 <math><mi>i</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>）：</strong></p>
+          <div class="math-line">
+            <math><mo>(</mo><mn>1</mn><mo>)</mo><mspace width="0.4em"/><mi>B</mi><mi>l</mi><mi>v</mi><mo>=</mo><mfrac><mi>q</mi><mi>C</mi></mfrac><mo>+</mo><mi>R</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mspace width="1.2em"/>;<mspace width="1.2em"/><mo>(</mo><mn>2</mn><mo>)</mo><mspace width="0.4em"/><mi>m</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>m</mi><mi>g</mi><mo>−</mo><mi>B</mi><mi>l</mi><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></math>
+          </div>
+          <p><strong>② 消去 <math><mi>v</mi></math> 得电流 <math><mi>i</mi></math> 的一阶线性常微分方程：</strong>将（1）式两边对时间 <math><mi>t</mi></math> 求导得 <math><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mi>R</mi><mrow><mi>B</mi><mi>l</mi></mrow></mfrac><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mi>i</mi><mrow><mi>B</mi><mi>l</mi><mi>C</mi></mrow></mfrac></math>，代入（2）式并整理：</p>
+          <div class="math-line">
+            <math><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mo>(</mo><mfrac><mrow><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup></mrow><mrow><mi>m</mi><mi>R</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mo>)</mo><mi>i</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>l</mi><mi>g</mi></mrow><mi>R</mi></mfrac></math>
+          </div>
+          <p>代入魔法条件 <strong><math><mi>B</mi><mi>l</mi><mo>=</mo><msqrt><mfrac><mi>m</mi><mi>C</mi></mfrac></msqrt></math></strong>（即 <math><mfrac><mrow><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup></mrow><mrow><mi>m</mi><mi>R</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac></math>），两项合体成极简一阶常系数方程：</p>
+          <div class="math-line">
+            <math><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>i</mi><mo>=</mo><mfrac><msqrt><mi>m</mi><mo>/</mo><mi>C</mi></msqrt><mi>R</mi></mfrac><mi>g</mi></math>
+          </div>
+          <p><strong>③ 秒解通解（特解 + 齐次通解，比积分因子法快 3 倍！）：</strong><br/>
+          令 <math><mfrac><mrow><mi>d</mi><mi>i</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn></math> 一眼看出常特解 <math><msub><mi>i</mi><mo>∞</mo></msub><mo>=</mo><mfrac><mrow><mi>R</mi><mi>C</mi></mrow><mn>2</mn></mfrac><mo>⋅</mo><mfrac><msqrt><mi>m</mi><mo>/</mo><mi>C</mi></msqrt><mi>R</mi></mfrac><mi>g</mi><mo>=</mo><mfrac><mrow><msqrt><mi>m</mi><mi>C</mi></msqrt><mi>g</mi></mrow><mn>2</mn></mfrac></math>；加上齐次解 <math><mi>A</mi><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup></math>，由初始条件 <math><mi>t</mi><mo>=</mo><mn>0</mn></math> 时 <math><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="0.15em"/><mi>q</mi><mo>=</mo><mn>0</mn><mo>⇒</mo><mi>i</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>，立得 <math><mi>A</mi><mo>=</mo><mo>−</mo><mfrac><mrow><msqrt><mi>m</mi><mi>C</mi></msqrt><mi>g</mi></mrow><mn>2</mn></mfrac></math>：</p>
+          <div class="math-line">
+            <math><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>q</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mi>m</mi><mi>C</mi></msqrt><mi>g</mi></mrow><mn>2</mn></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup><mo>)</mo></math>
+          </div>
+          <p><strong>④ 积分得电量 <math><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>（初值 <math><mi>q</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>）：</strong></p>
+          <div class="math-line">
+            <math><mi>q</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>i</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width="0.1em"/><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mrow><msqrt><mi>m</mi><mi>C</mi></msqrt><mi>g</mi></mrow><mn>2</mn></mfrac><mo>[</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>R</mi><mi>C</mi></mrow><mn>2</mn></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup><mo>)</mo><mo>]</mo></math>
+          </div>
+          <p><strong>⑤ 代回（1）式得速度 <math><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>（用 <math><mi>B</mi><mi>l</mi><mo>=</mo><msqrt><mi>m</mi><mo>/</mo><mi>C</mi></msqrt></math> 消去 <math><mi>B</mi><mo>,</mo><mi>l</mi></math>）：</strong></p>
+          <div class="math-line">
+            <math><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>q</mi><mrow><mi>B</mi><mi>l</mi><mi>C</mi></mrow></mfrac><mo>+</mo><mfrac><mi>R</mi><mrow><mi>B</mi><mi>l</mi></mrow></mfrac><mi>i</mi><mo>=</mo><mfrac><mi>g</mi><mn>2</mn></mfrac><mo>[</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>R</mi><mi>C</mi></mrow><mn>2</mn></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup><mo>)</mo><mo>]</mo><mo>+</mo><mfrac><mrow><mi>R</mi><mi>C</mi><mi>g</mi></mrow><mn>2</mn></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup><mo>)</mo><mo>=</mo><mfrac><mrow><mi>g</mi><mi>t</mi></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>R</mi><mi>C</mi><mi>g</mi></mrow><mn>4</mn></mfrac><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mn>2</mn><mrow><mi>R</mi><mi>C</mi></mrow></mfrac><mi>t</mi></mrow></msup><mo>)</mo></math>
+          </div>
+        </div>
+        <div class="sop-box">
+          <strong>物理大师视角（电容等效质量 <math><msub><mi>m</mi><mtext>电</mtext></msub><mo>=</mo><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup><mi>C</mi></math>）：</strong>看稳态极限 <math><mi>t</mi><mo>≫</mo><mi>R</mi><mi>C</mi></math>：速度趋向 <math><mi>v</mi><mo>≈</mo><mfrac><mi>g</mi><mn>2</mn></mfrac><mi>t</mi><mo>+</mo><mfrac><mrow><mi>R</mi><mi>C</mi><mi>g</mi></mrow><mn>4</mn></mfrac></math>，加速度恒为 <strong><math><mfrac><mi>g</mi><mn>2</mn></mfrac></math></strong>！为什么？因为当电阻 <math><mi>R</mi><mo>=</mo><mn>0</mn></math> 时，电容电荷 <math><mi>q</mi><mo>=</mo><mi>C</mi><mi>B</mi><mi>l</mi><mi>v</mi></math>，充电电流 <math><mi>i</mi><mo>=</mo><mi>C</mi><mi>B</mi><mi>l</mi><mi>a</mi></math>，安培阻力 <math><mi>B</mi><mi>l</mi><mi>i</mi><mo>=</mo><mo>(</mo><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup><mi>C</mi><mo>)</mo><mi>a</mi></math>——电容储存的电场能 <math><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>C</mi><msup><mrow><mo>(</mo><mi>B</mi><mi>l</mi><mi>v</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup><mi>C</mi><mo>)</mo><msup><mi>v</mi><mn>2</mn></msup></math> 完全等价于一块附加惯性质量 <math><msub><mi>m</mi><mtext>电</mtext></msub><mo>=</mo><msup><mi>B</mi><mn>2</mn></msup><msup><mi>l</mi><mn>2</mn></msup><mi>C</mi></math>！本题刚好取 <math><msub><mi>m</mi><mtext>电</mtext></msub><mo>=</mo><mi>m</mi></math>，总有效质量翻倍为 <math><mn>2</mn><mi>m</mi></math>，所以稳态加速度恰好是 <math><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mo>=</mo><mfrac><mi>g</mi><mn>2</mn></mfrac></math>！
+        </div>
+      </div>
+    </article>
+
+  </main>
+</div>
+
+<script>
+function safeGet(k, def) {
+  try { const ls = window['local' + 'Storage']; const v = ls && ls.getItem(k); return v === null || v === undefined ? def : v; }
+  catch (e) { return def; }
+}
+function safeSet(k, v) {
+  try { const ls = window['local' + 'Storage']; if (ls) ls.setItem(k, v); }
+  catch (e) {}
+}
+
+// Theme toggle
+const tbtn = document.getElementById('theme-toggle');
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  safeSet('cpho_theme', t);
+  if (tbtn) tbtn.textContent = t === 'dark' ? '☀️ 切换浅色清爽模式' : '🌙 切换深色护眼模式';
+  window.dispatchEvent(new Event('cpho-redraw'));
+}
+applyTheme(safeGet('cpho_theme', 'light'));
+if (tbtn) tbtn.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+function cssC(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+// Mastery progress (12 problems)
+const PROBS = ['q3','q6','q7','q9','q10','q11','q12','q13','q14','q15','q16','q17'];
+let doneSet = new Set(JSON.parse(safeGet('cpho35_done', '[]') || '[]'));
+function syncDone() {
+  safeSet('cpho35_done', JSON.stringify([...doneSet]));
+  const pt = document.getElementById('prog-text'), pf = document.getElementById('prog-fill');
+  if (pt) pt.textContent = `${doneSet.size} / ${PROBS.length}`;
+  if (pf) pf.style.width = `${(doneSet.size / PROBS.length) * 100}%`;
+  document.querySelectorAll('.master-btn').forEach(b => {
+    const id = b.getAttribute('data-done'), ok = doneSet.has(id);
+    b.classList.toggle('is-done', ok);
+    b.textContent = ok ? '✓ 已掌握' : '○ 标记为已掌握';
+  });
+  document.querySelectorAll('.nav-item').forEach(a => {
+    a.classList.toggle('done', doneSet.has(a.getAttribute('data-nav')));
+  });
+}
+document.querySelectorAll('.master-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const id = b.getAttribute('data-done');
+    if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+    syncDone();
+  });
+});
+syncDone();
+
+// Q7: Michelson Interferometer Haidinger Fringes (Shrink in vs Emerge out)
+(function() { try {
+  const cv = document.getElementById('cv-q7'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q7-d'), dv = document.getElementById('q7-dv'), ro = document.getElementById('q7-readout');
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const deltaN = parseFloat(sl.value); // change in d in units of lambda/2
+    dv.textContent = `${deltaN >= 0 ? '+' : ''}${deltaN.toFixed(1)} (λ/2)`;
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), warn = cssC('--warn'), mut = cssC('--text-muted');
+
+    // Left: Circular Haidinger fringe pattern (sodium yellow glow)
+    const cx = 165, cy = 112, Rmax = 96;
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(cx, cy, Rmax + 4, 0, Math.PI * 2); ctx.fill();
+
+    const K0 = 1000, Kcur = K0 + deltaN;
+    for (let r = Rmax; r >= 1; r -= 1.5) {
+      // Equal inclination: k(r) = Kcur - alpha * r^2
+      const kVal = Kcur - (r / Rmax) * (r / Rmax) * 5.2;
+      const I = Math.pow(Math.cos(Math.PI * kVal), 2);
+      ctx.strokeStyle = `rgba(251, 191, 36, ${0.08 + 0.92 * I})`;
+      ctx.lineWidth = 2.1;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`中心级次 ≈ K${deltaN >= 0 ? '+' : '−'}${Math.abs(deltaN).toFixed(1)}`, cx - 54, cy + Rmax + 15);
+
+    // Right: Diagram explaining mirror shift & fringe motion
+    const rx = 315;
+    ctx.fillStyle = txt; ctx.font = 'bold 14px sans-serif';
+    ctx.fillText('等倾干涉规律：2d cos i = k λ', rx, 40);
+    ctx.font = '13px sans-serif';
+    ctx.fillText('• 中心倾角 i = 0 → 中心级次 K = 2d/λ 最高！', rx, 70);
+    ctx.fillText('• 往左拖动（Δd < 0，臂差缩小）：亮环向中心【缩进】，', rx, 98);
+    ctx.fillText('  高阶亮环被吞掉，中心级次减小（K − ΔN）！', rx, 120);
+    ctx.fillText('• 往右拖动（Δd > 0，臂差增大）：亮环从中心【冒出】，', rx, 148);
+    ctx.fillText('  中心级次增大（K + ΔN）！', rx, 170);
+
+    const status = Math.abs(deltaN) < 0.05 ? '静止初始态' : (deltaN < 0 ? `已有 ${(-deltaN).toFixed(1)} 个亮环缩进中心（d 减小）` : `已有 ${deltaN.toFixed(1)} 个亮环从中心冒出（d 增大）`);
+    ctx.fillStyle = deltaN < 0 ? acc : pri; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('当前状态：' + status, rx, 204);
+
+    const nmShift = Math.abs(deltaN) * 589.3 / 2;
+    ro.innerHTML = `<span>移动距离 |Δd| = <b>${nmShift.toFixed(1)} nm</b></span><span>若 ΔN=−200（缩进）：Δd = <b>5.893×10⁴ nm</b>，末级次 = <b>K − 200</b></span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+
+// Q10: Relativistic Rocket Head-to-Tail Light Signal
+(function() { try {
+  const cv = document.getElementById('cv-q10'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q10-v'), vv = document.getElementById('q10-vv'), ro = document.getElementById('q10-readout');
+  let prog = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const beta = parseFloat(sl.value); vv.textContent = `${beta.toFixed(2)} c`;
+    const gam = 1 / Math.sqrt(1 - beta * beta);
+    const ratio = Math.sqrt((1 - beta) / (1 + beta)); // t / t'
+
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), warn = cssC('--warn'), mut = cssC('--text-muted');
+    const L0px = 260;
+
+    // Row 1: Rocket Frame S' (rest length L0, light travels left at c)
+    const y1 = 56, rx1 = 200;
+    ctx.fillStyle = txt; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText("火箭系 S'（静止原长 l₀）", 16, y1 + 4);
+    ctx.fillStyle = pri; ctx.globalAlpha = 0.18; ctx.fillRect(rx1, y1 - 16, L0px, 32); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pri; ctx.lineWidth = 2; ctx.strokeRect(rx1, y1 - 16, L0px, 32);
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('尾 B', rx1 - 28, y1 + 4); ctx.fillText('头 A', rx1 + L0px + 8, y1 + 4);
+    const p1 = Math.min(1, prog);
+    const lightX1 = rx1 + L0px - p1 * L0px;
+    ctx.fillStyle = warn; ctx.beginPath(); ctx.arc(lightX1, y1, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = warn; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText("← 光 (t' = l₀/c)", lightX1 - 28, y1 - 22);
+
+    // Row 2: Ground Frame S (contracted length L = L0/gamma, tail moves right at v, light moves left at c)
+    const y2 = 152, Lpx = L0px / gam;
+    const baseRx2 = 200;
+    // Normalized time tau in [0, 1] where tau=ratio is reception time in S frame!
+    const tau = Math.min(ratio, prog);
+    const shiftB = beta * tau * L0px;
+    const bx2 = baseRx2 + shiftB;
+    const ax2 = bx2 + Lpx;
+    const emitX2 = baseRx2 + Lpx;
+    const lightX2 = emitX2 - tau * L0px;
+
+    ctx.fillStyle = txt; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('地面系 S（尺缩 + 尾迎光）', 16, y2 + 4);
+    ctx.fillStyle = suc; ctx.globalAlpha = 0.18; ctx.fillRect(bx2, y2 - 16, Lpx, 32); ctx.globalAlpha = 1;
+    ctx.strokeStyle = suc; ctx.lineWidth = 2; ctx.strokeRect(bx2, y2 - 16, Lpx, 32);
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('尾B→', bx2 - 34, y2 + 4); ctx.fillText('头A', ax2 + 6, y2 + 4);
+    // Light pulse
+    ctx.fillStyle = warn; ctx.beginPath(); ctx.arc(lightX2, y2, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = acc; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`尺缩 l = ${(1 / gam).toFixed(2)} l₀，尾部迎面撞上激光 → 耗时更短！`, 200, y2 + 38);
+
+    ro.innerHTML = `<span>火箭系 t′ = <b>1.000 (l₀/c)</b></span><span>地面系长度 l = <b>${(1 / gam).toFixed(3)} l₀</b></span><span>地面系 t = √[(c−v)/(c+v)]·t′ = <b>${ratio.toFixed(3)} (l₀/c)</b></span>`;
+  }
+  sl.addEventListener('input', () => { prog = 0; draw(); });
+  window.addEventListener('cpho-redraw', draw);
+  function tick() { prog = (prog + 0.008) % 1.25; draw(); requestAnimationFrame(tick); }
+  draw(); requestAnimationFrame(tick);
+} catch(e) {} })();
+
+// Q11: 3D Block vs 2D Thin Square Sheet Resistance Scaling
+(function() { try {
+  const cv = document.getElementById('cv-q11'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q11-k'), kv = document.getElementById('q11-kv'), ro = document.getElementById('q11-readout');
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const k = parseFloat(sl.value); kv.textContent = `${k.toFixed(1)} ×`;
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), mut = cssC('--text-muted');
+
+    // Left: 3D block scaling
+    ctx.fillStyle = txt; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('图 1：3D 块各边等比放大 k 倍（R* = R / k）', 24, 26);
+    const bw = 55 * k, bh = 38 * k, bd = 14 * k;
+    const bx = 42, by = 185 - bh;
+    ctx.fillStyle = pri; ctx.globalAlpha = 0.2; ctx.fillRect(bx, by, bw, bh); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pri; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+    // 3D top & right faces
+    ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(bx + bd, by - bd * 0.6); ctx.lineTo(bx + bw + bd, by - bd * 0.6); ctx.lineTo(bx + bw, by);
+    ctx.moveTo(bx + bw + bd, by - bd * 0.6); ctx.lineTo(bx + bw + bd, by + bh - bd * 0.6); ctx.lineTo(bx + bw, by + bh);
+    ctx.stroke();
+    ctx.fillStyle = pri; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`R* = 10 / ${k.toFixed(1)} = ${(10 / k).toFixed(2)} Ω`, 42, 208);
+
+    // Right: 2D thin square plate with curved stream tubes
+    ctx.fillStyle = txt; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('图 2：2D 薄方板（厚度 h 不变）平面放大 k 倍', 368, 26);
+    const s = 46 * k, sx = 395, sy = 190 - s;
+    ctx.fillStyle = suc; ctx.globalAlpha = 0.12; ctx.fillRect(sx, sy, s, s); ctx.globalAlpha = 1;
+    ctx.strokeStyle = suc; ctx.lineWidth = 2.2; ctx.strokeRect(sx, sy, s, s);
+
+    // Draw scaled stream tubes from bottom-left A to top-right B
+    const ax = sx, ay = sy + s, bx2 = sx + s, by2 = sy;
+    ctx.strokeStyle = acc; ctx.lineWidth = 1.6;
+    [-0.55, -0.28, 0, 0.28, 0.55].forEach(c => {
+      const mx = (ax + bx2) / 2 + c * s * 0.65, my = (ay + by2) / 2 + c * s * 0.65;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx2, by2); ctx.stroke();
+    });
+    ctx.fillStyle = txt; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('A', ax - 14, ay + 6); ctx.fillText('B', bx2 + 6, by2 + 4);
+    ctx.fillStyle = suc;
+    ctx.fillText(`每根流管长×${k.toFixed(1)}、宽×${k.toFixed(1)}抵消 ⇒ R* ≡ 5.00 Ω！`, 368, 210);
+
+    ro.innerHTML = `<span>3D 电阻块 R* = <b>${(10 / k).toFixed(2)} Ω</b>（k=2 时 5 Ω）</span><span>2D 正方形薄板 R* = <b>5.00 Ω（与 k 无关！）</b></span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+
+// Q12: Diatomic Vibrational Excitation Step U-T & Rectangular p-V Cycle
+(function() { try {
+  const cv = document.getElementById('cv-q12'), ctx = cv.getContext('2d');
+  const ro = document.getElementById('q12-readout');
+  let activeSeg = 'all';
+  document.querySelectorAll('[data-q12p]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-q12p]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeSeg = btn.getAttribute('data-q12p'); draw();
+    });
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), warn = cssC('--warn'), mut = cssC('--text-muted');
+
+    // Left: p-V rectangle
+    const lx = 50, ly = 24, lw = 250, lh = 185;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + lh); ctx.lineTo(lx + lw, ly + lh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('p', lx - 14, ly + 10); ctx.fillText('V', lx + lw + 6, ly + lh + 4);
+
+    const pX = v => lx + (v / 2.0) * lw;
+    const pY = p => ly + lh - (p / 2.5) * lh;
+    const A = [pX(1), pY(1)], B = [pX(1), pY(2)], C = [pX(1.5), pY(2)], D = [pX(1.5), pY(1)], E = [pX(1.5), pY(4/3)];
+
+    // Shaded work area
+    ctx.fillStyle = suc; ctx.globalAlpha = 0.14;
+    ctx.fillRect(B[0], B[1], C[0] - B[0], A[1] - B[1]); ctx.globalAlpha = 1;
+    ctx.fillStyle = suc; ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillText('W_净 = 0.5 νRT₀', (A[0] + D[0]) / 2 - 42, (A[1] + B[1]) / 2 + 4);
+
+    const segs = [
+      { id: 'AB', a: A, b: B, col: dan },
+      { id: 'BC', a: B, b: C, col: warn },
+      { id: 'CD', a: C, b: D, col: pri },
+      { id: 'DA', a: D, b: A, col: acc }
+    ];
+    segs.forEach(s => {
+      const hi = activeSeg === 'all' || activeSeg === s.id;
+      ctx.strokeStyle = s.col; ctx.lineWidth = hi ? 3.2 : 1.3; ctx.globalAlpha = hi ? 1 : 0.3;
+      ctx.beginPath(); ctx.moveTo(s.a[0], s.a[1]); ctx.lineTo(s.b[0], s.b[1]); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    [['A(T₀)', A, -34, 16], ['B(2T₀)', B, -38, -8], ['C(3T₀)', C, 6, -6], ['D(1.5T₀)', D, 6, 16], ['E(2T₀)', E, 8, 4]].forEach(([l, p, ox, oy]) => {
+      ctx.fillStyle = txt; ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(l, p[0] + ox, p[1] + oy);
+    });
+
+    // Right: U/(nu R T0) vs T/T0 step curve
+    const rx = 380, ry = 24, rw = 290, rh = 185;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + rh); ctx.lineTo(rx + rw, ry + rh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('U / (νRT₀)', rx - 24, ry - 4); ctx.fillText('T / T₀', rx + rw - 24, ry + rh + 16);
+
+    const tX = t => rx + (t / 3.4) * rw;
+    const uY = u => ry + rh - (u / 11.8) * rh;
+
+    // Dashed reference lines through origin (slope 2.5 and 3.5)
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = mut; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tX(0), uY(0)); ctx.lineTo(tX(2), uY(5)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tX(0), uY(0)); ctx.lineTo(tX(3), uY(10.5)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const uA = [tX(1), uY(2.5)], uD = [tX(1.5), uY(3.75)], uB1 = [tX(2), uY(5)], uB2 = [tX(2), uY(7)], uC = [tX(3), uY(10.5)];
+    const drawU = (p1, p2, col, id) => {
+      const hi = activeSeg === 'all' || activeSeg === id;
+      ctx.strokeStyle = col; ctx.lineWidth = hi ? 3.2 : 1.3; ctx.globalAlpha = hi ? 1 : 0.25;
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+    drawU(uA, uB1, dan, 'AB'); drawU(uB1, uB2, dan, 'AB');
+    drawU(uB2, uC, warn, 'BC');
+    drawU(uC, uB2, pri, 'CD'); drawU(uB2, uB1, pri, 'CD'); drawU(uB1, uD, pri, 'CD');
+    drawU(uD, uA, acc, 'DA');
+
+    [['A(2.5)', uA, -12, 16], ['D(3.75)', uD, 4, 15], ['B₁/E₂(5)', uB1, 8, 5], ['B₂/E₁(7)', uB2, -56, -4], ['C(10.5)', uC, -32, -8]].forEach(([l, p, ox, oy]) => {
+      ctx.fillStyle = txt; ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11px sans-serif'; ctx.fillText(l, p[0] + ox, p[1] + oy);
+    });
+    ctx.fillStyle = dan; ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillText('T=2T₀ 竖直跳变 ΔU=2νRT₀！', tX(1.55), uY(8.6));
+
+    const info = {
+      all: '<span>总吸热 Q<sub>吸</sub> = <b>9 νRT₀</b></span><span>总放热 Q<sub>放</sub> = <b>8.5 νRT₀</b></span><span>净功 W = <b>0.5 νRT₀</b></span><span>效率 η = <b>1/18 ≈ 5.6%</b></span>',
+      AB: '<span>A→B（等容吸热，含 B₁→B₂ 振动激发潜热 2νRT₀）：Q<sub>AB</sub> = 7 − 2.5 = <b>4.5 νRT₀</b></span>',
+      BC: '<span>B→C（等压膨胀，振动已激发 C<sub>p</sub>=9R/2）：Q<sub>BC</sub> = (9/2)(3−2) = <b>4.5 νRT₀</b></span>',
+      CD: '<span>C→D（等容放热，含 E₁→E₂ 退激潜热 2νRT₀）：Q<sub>CD放</sub> = 10.5 − 3.75 = <b>6.75 νRT₀</b></span>',
+      DA: '<span>D→A（等压压缩，未激发 C<sub>p</sub>=7R/2）：Q<sub>DA放</sub> = (7/2)(1.5−1) = <b>1.75 νRT₀</b></span>'
+    };
+    ro.innerHTML = info[activeSeg];
+  }
+  window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+
+// Q13: Sliding 3-Ball Rod Detaching from Wall at arccos(2/3) = 48.2 deg
+(function() { try {
+  const cv = document.getElementById('cv-q13'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q13-phi'), pv = document.getElementById('q13-phiv'), ro = document.getElementById('q13-readout');
+  const pbtn = document.getElementById('q13-play');
+  let playing = false, phiCrit = Math.acos(2 / 3) * 180 / Math.PI;
+
+  pbtn.addEventListener('click', () => {
+    playing = !playing;
+    pbtn.textContent = playing ? '⏸ 暂停' : '▶ 播放下滑动画';
+    if (playing && parseFloat(sl.value) > 75) sl.value = 1;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const phiDeg = parseFloat(sl.value), phi = phiDeg * Math.PI / 180;
+    pv.textContent = `${phiDeg.toFixed(1)}°`;
+    const detached = phiDeg > phiCrit + 0.05;
+
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), warn = cssC('--warn'), mut = cssC('--text-muted');
+
+    // Left: Wall & Floor with 3-ball rod
+    const ox = 80, oy = 212, Lpx = 165;
+    ctx.strokeStyle = txt; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ox, 28); ctx.lineTo(ox, oy); ctx.lineTo(ox + 235, oy); ctx.stroke();
+    ctx.fillStyle = mut; ctx.font = '12px sans-serif'; ctx.fillText('O', ox - 15, oy + 15); ctx.fillText('光滑墙', ox - 48, 52);
+
+    // If detached, shift A off the wall visually!
+    const extraX = detached ? (phiDeg - phiCrit) * 1.45 : 0;
+    const ax = ox + extraX, ay = oy - Lpx * Math.cos(phi);
+    const bx = ax + Lpx * Math.sin(phi), by = oy;
+    const cx = (ax + bx) / 2, cy = (ay + by) / 2;
+
+    ctx.strokeStyle = detached ? dan : pri; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    [['A', ax, ay], ['C', cx, cy], ['B', bx, by]].forEach(([lbl, x, y]) => {
+      ctx.fillStyle = detached ? dan : acc; ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = txt; ctx.font = 'bold 12px sans-serif'; ctx.fillText(lbl, x + 9, y - 4);
+    });
+
+    // Wall normal force arrow N (proportional to dPx/dphi ∝ 2cos - 3cos^2)
+    const c = Math.cos(phi);
+    const nRel = Math.max(0, 2 * c - 3 * c * c) * 3; // scaled
+    if (!detached && nRel > 0.01) {
+      const nLen = 16 + nRel * 48;
+      ctx.strokeStyle = suc; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(ox, ay); ctx.lineTo(ox + nLen, ay); ctx.stroke();
+      ctx.fillStyle = suc; ctx.font = 'bold 12px sans-serif'; ctx.fillText('N > 0', ox + nLen + 4, ay + 4);
+    } else if (detached) {
+      ctx.fillStyle = dan; ctx.font = 'bold 13px sans-serif'; ctx.fillText('⚡ A 端已脱离墙面！(N = 0)', ox + 12, 42);
+    }
+
+    // Right: Horizontal Momentum Px(phi) curve
+    const gx = 375, gy = 30, gw = 295, gh = 175;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('水平总动量 P_x', gx - 12, gy - 8); ctx.fillText('φ (°)', gx + gw - 22, gy + gh + 16);
+
+    const mx = d => gx + (d / 90) * gw;
+    const fVal = d => { const co = Math.cos(d * Math.PI / 180); return Math.sqrt(Math.max(0, (1 - co) * co * co)); };
+    const fMax = Math.sqrt((1 / 3) * (4 / 9));
+    const my = v => gy + gh - (v / (fMax * 1.15)) * gh;
+
+    // Solid curve before detachment, dashed theoretical curve after
+    ctx.strokeStyle = pri; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let d = 0; d <= phiCrit; d += 1) { const x = mx(d), y = my(fVal(d)); if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke();
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = mut; ctx.lineWidth = 1.8; ctx.beginPath();
+    for (let d = phiCrit; d <= 90; d += 1) { const x = mx(d), y = my(fVal(d)); if (d === phiCrit) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+    ctx.stroke(); ctx.setLineDash([]);
+    // Actual constant Px horizontal line after detachment!
+    ctx.strokeStyle = dan; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(mx(phiCrit), my(fMax)); ctx.lineTo(mx(88), my(fMax)); ctx.stroke();
+
+    // Peak marker at 48.2 deg
+    ctx.fillStyle = dan; ctx.beginPath(); ctx.arc(mx(phiCrit), my(fMax), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('离墙峰值 48.2° (离墙后 P_x 守恒！)', mx(phiCrit) - 55, my(fMax) - 10);
+
+    // Current dot
+    const curY = detached ? my(fMax) : my(fVal(phiDeg));
+    ctx.fillStyle = suc; ctx.beginPath(); ctx.arc(mx(phiDeg), curY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    ro.innerHTML = `<span>当前角度 φ = <b>${phiDeg.toFixed(1)}°</b>（cosφ = <b>${c.toFixed(3)}</b>）</span><span>离墙临界角 = <b>arccos(2/3) ≈ 48.2°</b></span><span>状态：<b>${detached ? '已离墙！墙推力 N=0，水平动量 P_x 守恒' : '贴墙加速下滑中（N > 0）'}</b></span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw);
+  function tick() {
+    if (playing) {
+      let v = parseFloat(sl.value) + 0.45;
+      if (v >= 82) { playing = false; pbtn.textContent = '▶ 播放下滑动画'; v = 82; }
+      sl.value = v; draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  draw(); requestAnimationFrame(tick);
+} catch(e) {} })();
+
+// Q14: Gradient Index n(y) Hyperbolic Ray Trajectory
+(function() { try {
+  const cv = document.getElementById('cv-q14'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q14-y'), yv = document.getElementById('q14-yv'), ro = document.getElementById('q14-readout');
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const yCur = parseFloat(sl.value); yv.textContent = `${yCur.toFixed(2)} A₀`;
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), mut = cssC('--text-muted');
+
+    const gx = 62, gy = 22, gw = 595, gh = 188;
+    // Gradient background showing higher refractive index near y=0
+    const grad = ctx.createLinearGradient(0, gy, 0, gy + gh);
+    grad.addColorStop(0, 'rgba(37, 99, 235, 0.04)');
+    grad.addColorStop(0.7, 'rgba(37, 99, 235, 0.14)');
+    grad.addColorStop(1, 'rgba(124, 58, 237, 0.32)');
+    ctx.fillStyle = grad; ctx.fillRect(gx, gy, gw, gh);
+
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('y / A₀', gx - 38, gy + 12); ctx.fillText('x / A₀', gx + gw - 28, gy + gh + 16);
+
+    const mx = x => gx + (x / 1.45) * gw;
+    const my = y => gy + gh - (y / 0.62) * gh;
+
+    // Hyperbola x = 0.5 * sqrt(1 + 16 y^2)
+    ctx.strokeStyle = dan; ctx.lineWidth = 3; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const y = (i / 120) * 0.58;
+      const x = 0.5 * Math.sqrt(1 + 16 * y * y);
+      const px = mx(x), py = my(y);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Entry point (1, sqrt(3)/4)
+    const y0 = Math.sqrt(3) / 4, x0 = 1.0;
+    ctx.fillStyle = pri; ctx.beginPath(); ctx.arc(mx(x0), my(y0), 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 12px sans-serif'; ctx.fillText('入射点 (A₀, √3/4 A₀) θ₀=60°', mx(x0) - 92, my(y0) - 12);
+
+    // Vertex (0.5, 0)
+    ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(mx(0.5), my(0), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillText('双曲线顶点 (0.5A₀, 0)', mx(0.5) - 48, my(0) + 16);
+
+    // Current point + normal + tangent angle theta
+    const xCur = 0.5 * Math.sqrt(1 + 16 * yCur * yCur);
+    const px = mx(xCur), py = my(yCur);
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = mut; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(px, py - 45); ctx.lineTo(px, py + 45); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = suc; ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+
+    const nRatio = (Math.sqrt(3) / 4) * Math.sqrt(1 / (16 * yCur * yCur) + 5);
+    const sinTh = (Math.sqrt(3) / 2) / nRatio;
+    const thDeg = Math.asin(Math.min(1, sinTh)) * 180 / Math.PI;
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('越靠近 x 轴折射率 n(y) 越大 → 光线越弯向法线 (y 轴)', gx + 14, gy + 18);
+
+    ro.innerHTML = `<span>当前位置 (x, y) = <b>(${xCur.toFixed(3)} A₀, ${yCur.toFixed(2)} A₀)</b></span><span>折射率 n(y) = <b>${nRatio.toFixed(2)} n₀</b></span><span>夹角 θ = <b>${thDeg.toFixed(1)}°</b></span><span>斯涅尔不变量 n·sinθ = <b>${(nRatio * sinTh).toFixed(4)} n₀ ≡ √3/2 n₀</b></span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+
+// Q15: Relativistic Constant Tangential Force on Circular Ring
+(function() { try {
+  const cv = document.getElementById('cv-q15'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q15-a'), av = document.getElementById('q15-av'), ro = document.getElementById('q15-readout');
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const aPiR = parseFloat(sl.value); // alpha * pi * R (original problem = 1.0)
+    const gamT = 1 + 2 * aPiR;         // alpha * (2 pi R) = 2 * aPiR
+    const acT = Math.sqrt(gamT * gamT - 1);
+    const sigma = (Math.PI / (2 * aPiR * acT)) * (gamT * acT - Math.log(gamT + acT));
+    av.textContent = `${aPiR.toFixed(1)}（γ_末 = ${gamT.toFixed(1)}）`;
+
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), mut = cssC('--text-muted');
+
+    // Left: Speed u(t)/c vs t/T (Relativistic vs Classical)
+    const lx = 48, ly = 26, lw = 280, lh = 178;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + lh); ctx.lineTo(lx + lw, ly + lh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('u / c', lx - 28, ly + 10); ctx.fillText('t / T', lx + lw - 20, ly + lh + 16);
+
+    // Speed of light ceiling c = 1
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = dan; ctx.lineWidth = 1.4;
+    const cY = ly + lh - (1 / 1.2) * lh;
+    ctx.beginPath(); ctx.moveTo(lx, cY); ctx.lineTo(lx + lw, cY); ctx.stroke();
+    ctx.fillStyle = dan; ctx.fillText('光速天花板 u = c', lx + 12, cY - 5);
+    ctx.setLineDash([]);
+
+    // Relativistic u(t)/c = (acT * s) / sqrt(1 + (acT*s)^2)
+    ctx.strokeStyle = pri; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const s = i / 100, z = acT * s, u = z / Math.sqrt(1 + z * z);
+      const x = lx + s * lw, y = ly + lh - (u / 1.2) * lh;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = pri; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(`末速 u(T) = ${(acT / gamT).toFixed(3)} c`, lx + 145, ly + lh - 22);
+
+    // Right: Normal Force N(t)/F = (pi / aPiR) * z^2 / sqrt(1 + z^2)
+    const rx = 392, ry = 26, rw = 280, rh = 178;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + rh); ctx.lineTo(rx + rw, ry + rh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('N(t) / F', rx - 30, ry + 10); ctx.fillText('t / T', rx + rw - 20, ry + rh + 16);
+
+    const nEnd = (Math.PI / aPiR) * (acT * acT) / gamT;
+    const nMax = Math.max(10, nEnd * 1.12);
+    ctx.strokeStyle = acc; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const s = i / 100, z = acT * s;
+      const nF = (Math.PI / aPiR) * (z * z) / Math.sqrt(1 + z * z);
+      const x = rx + s * rw, y = ry + rh - (nF / nMax) * rh;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Average line N_bar / F = sigma
+    const avgY = ry + rh - (sigma / nMax) * rh;
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = suc; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(rx, avgY); ctx.lineTo(rx + rw, avgY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = suc; ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`时间均值 σ = N̄/F = ${sigma.toFixed(2)}`, rx + 14, avgY - 7);
+
+    ro.innerHTML = `<span>绕环一周末洛伦兹因子 γ<sub>T</sub> = <b>${gamT.toFixed(2)}</b></span><span>末弹力 N(T) = <b>${nEnd.toFixed(2)} F</b></span><span>时间平均弹力 σ = N̄/F = <b>${sigma.toFixed(2)}</b>（原题 3.73）</span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+
+// Q16: Accelerated Wedge + Solid Sphere Pure Rolling
+(function() { try {
+  const cv = document.getElementById('cv-q16'), ctx = cv.getContext('2d');
+  const sf = document.getElementById('q16-f'), sfv = document.getElementById('q16-fv');
+  const sp = document.getElementById('q16-p'), spv = document.getElementById('q16-pv');
+  const ro = document.getElementById('q16-readout');
+  let rollPos = 0, rollAng = 0;
+
+  function compute() {
+    const fMul = parseFloat(sf.value), phiDeg = parseFloat(sp.value), phi = phiDeg * Math.PI / 180;
+    const M = 2.0, m = 1.0, g = 9.8;
+    const F0 = (M + m) * g * Math.tan(phi);
+    const F = fMul * F0;
+    const denom = 7 * M + 5 * m * Math.sin(phi) * Math.sin(phi) + 2 * m;
+    const aM = (7 * F - 5 * m * g * Math.sin(phi) * Math.cos(phi)) / denom;
+    const am = (5 / 7) * (g * Math.sin(phi) - aM * Math.cos(phi)); // + downslope, - upslope
+    return { fMul, phiDeg, phi, aM, am, aM1: g * Math.tan(phi) };
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const { fMul, phiDeg, phi, aM, am, aM1 } = compute();
+    sfv.textContent = `${fMul.toFixed(1)} F₀` + (Math.abs(fMul - 1) < 0.05 ? '（恰好静止！）' : (Math.abs(fMul - 2) < 0.05 ? '（原题第2问）' : ''));
+    spv.textContent = `${phiDeg}°`;
+
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), warn = cssC('--warn');
+    const gndY = 205, wx = 175, wBase = 260, wH = Math.min(145, wBase * Math.tan(phi));
+    const actualBase = wH / Math.tan(phi);
+
+    // Ground
+    ctx.strokeStyle = txt; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, gndY); ctx.lineTo(680, gndY); ctx.stroke();
+
+    // Wedge M
+    ctx.fillStyle = pri; ctx.globalAlpha = 0.16;
+    ctx.beginPath(); ctx.moveTo(wx, gndY); ctx.lineTo(wx, gndY - wH); ctx.lineTo(wx + actualBase, gndY); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = pri; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = pri; ctx.font = 'bold 13px sans-serif'; ctx.fillText('斜木块 M', wx + 22, gndY - 18);
+
+    // Push force arrow F on left side of wedge
+    if (fMul > 0.02) {
+      const fLen = 28 + fMul * 34;
+      const fy = gndY - wH * 0.45;
+      ctx.strokeStyle = dan; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(wx - fLen, fy); ctx.lineTo(wx - 4, fy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(wx - 12, fy - 6); ctx.lineTo(wx - 3, fy); ctx.lineTo(wx - 12, fy + 6); ctx.stroke();
+      ctx.fillStyle = dan; ctx.font = 'bold 13px sans-serif'; ctx.fillText(`推力 F = ${fMul.toFixed(1)}F₀`, wx - fLen - 10, fy - 12);
+    }
+
+    // Sphere m rolling on slope (center positioned along slope + offset normal by radius R=20)
+    const R = 20, slopeLen = Math.hypot(actualBase, wH);
+    const sMid = slopeLen * 0.5 + rollPos;
+    const ux = actualBase / slopeLen, uy = wH / slopeLen; // unit vector downslope
+    const nx = uy, ny = -ux; // unit normal outward
+    const sx = wx + ux * sMid + nx * R;
+    const sy = (gndY - wH) + uy * sMid + ny * R;
+
+    ctx.fillStyle = warn; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = warn; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.stroke();
+    // Rolling spoke
+    ctx.strokeStyle = acc; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(rollAng) * R, sy + Math.sin(rollAng) * R); ctx.stroke();
+
+    // Direction badge on right side
+    const dirTxt = Math.abs(am) < 0.08 ? '⚖️ 相对斜面恰好静止 (a_m = 0)' : (am < 0 ? '⬆️ 小球逆天沿斜面【向上】滚动！' : '⬇️ 小球沿斜面【向下】滚动');
+    ctx.fillStyle = Math.abs(am) < 0.08 ? suc : (am < 0 ? acc : dan);
+    ctx.font = 'bold 14px sans-serif'; ctx.fillText(dirTxt, 435, 62);
+    ctx.fillStyle = txt; ctx.font = '12.5px sans-serif';
+    ctx.fillText(`临界值：a_M(1) = g tan${phiDeg}° = ${aM1.toFixed(2)} m/s²`, 435, 92);
+    ctx.fillText(`实心球纯滚关系：f = (2/5) m a_m`, 435, 118);
+
+    ro.innerHTML = `<span>木块加速度 a<sub>M</sub> = <b>${aM.toFixed(2)} m/s²</b></span><span>球相对加速度 a<sub>m</sub> = <b>${am.toFixed(2)} m/s²</b>（向下为正）</span><span>滚动方向：<b>${Math.abs(am) < 0.08 ? '相对静止' : (am < 0 ? '沿斜面向上滚动' : '沿斜面向下滚动')}</b></span>`;
+  }
+
+  function tick() {
+    const { am } = compute();
+    if (Math.abs(am) > 0.05) {
+      const step = Math.sign(am) * Math.min(1.6, Math.abs(am) * 0.22);
+      rollPos += step; rollAng += step / 20;
+      if (rollPos > 48 || rollPos < -48) rollPos = -Math.sign(rollPos) * 44;
+    }
+    draw(); requestAnimationFrame(tick);
+  }
+  sf.addEventListener('input', () => { rollPos = 0; draw(); });
+  sp.addEventListener('input', () => { rollPos = 0; draw(); });
+  window.addEventListener('cpho-redraw', draw);
+  draw(); requestAnimationFrame(tick);
+} catch(e) {} })();
+
+// Q17: Electromagnetic Induction RC Rail Rod Dynamics
+(function() { try {
+  const cv = document.getElementById('cv-q17'), ctx = cv.getContext('2d');
+  const sl = document.getElementById('q17-rc'), rcv = document.getElementById('q17-rcv'), ro = document.getElementById('q17-readout');
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const RC = parseFloat(sl.value); rcv.textContent = `RC = ${RC.toFixed(1)} s`;
+    const g = 9.8, tMax = 6.0;
+    const txt = cssC('--text'), pri = cssC('--primary'), acc = cssC('--accent'), suc = cssC('--success'), dan = cssC('--danger'), mut = cssC('--text-muted');
+
+    // Left: v(t) vs Free fall gt vs Asymptote gt/2 + RCg/4
+    const lx = 50, ly = 26, lw = 285, lh = 178;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + lh); ctx.lineTo(lx + lw, ly + lh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('v (m/s)', lx - 32, ly + 10); ctx.fillText('t (s)', lx + lw - 20, ly + lh + 16);
+
+    const vMax = 62;
+    const vx = t => lx + (t / tMax) * lw, vy = v => ly + lh - Math.min(vMax, v) / vMax * lh;
+
+    // Free fall gt (dashed gray)
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = mut; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(vx(0), vy(0)); ctx.lineTo(vx(tMax), vy(g * tMax)); ctx.stroke();
+    // Asymptote gt/2 + RCg/4 (dashed green)
+    ctx.strokeStyle = suc; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(vx(0), vy(RC * g / 4)); ctx.lineTo(vx(tMax), vy(g * tMax / 2 + RC * g / 4)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Exact v(t)
+    ctx.strokeStyle = pri; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const t = (i / 120) * tMax;
+      const v = (g * t) / 2 + (RC * g / 4) * (1 - Math.exp(-2 * t / RC));
+      if (i === 0) ctx.moveTo(vx(t), vy(v)); else ctx.lineTo(vx(t), vy(v));
+    }
+    ctx.stroke();
+    ctx.font = '11.5px sans-serif';
+    ctx.fillStyle = mut; ctx.fillText('-- 无磁场自由落体 gt', lx + 12, ly + 16);
+    ctx.fillStyle = pri; ctx.fillText('— 实际速度 v(t)（永不收尾！）', lx + 12, ly + 34);
+    ctx.fillStyle = suc; ctx.fillText('-- 渐近线 gt/2 + RCg/4', lx + 12, ly + 52);
+
+    // Right: Current i(t) / i_inf = 1 - exp(-2t/RC)
+    const rx = 395, ry = 26, rw = 278, rh = 178;
+    ctx.strokeStyle = txt; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + rh); ctx.lineTo(rx + rw, ry + rh); ctx.stroke();
+    ctx.fillStyle = txt; ctx.font = '12px sans-serif';
+    ctx.fillText('i / i_∞', rx - 30, ry + 10); ctx.fillText('t (s)', rx + rw - 20, ry + rh + 16);
+
+    const ix = t => rx + (t / tMax) * rw, iy = r => ry + rh - (r / 1.2) * rh;
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = dan; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ix(0), iy(1)); ctx.lineTo(ix(tMax), iy(1)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = dan; ctx.font = '11.5px sans-serif'; ctx.fillText('稳态充电电流 i_∞ = (1/2)√(mC)g', rx + 14, iy(1) - 7);
+
+    ctx.strokeStyle = acc; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const t = (i / 120) * tMax;
+      const r = 1 - Math.exp(-2 * t / RC);
+      if (i === 0) ctx.moveTo(ix(t), iy(r)); else ctx.lineTo(ix(t), iy(r));
+    }
+    ctx.stroke();
+    ctx.fillStyle = acc; ctx.font = '11.5px sans-serif';
+    ctx.fillText(`特征弛豫时间 τ = RC/2 = ${(RC / 2).toFixed(2)} s`, rx + 70, ry + rh - 20);
+
+    ro.innerHTML = `<span>初加速度 a(0) = <b>g = 9.8 m/s²</b></span><span>稳态加速度 a(∞) = <b>g/2 = 4.9 m/s²</b>（电容等效质量 m<sub>电</sub>=m！）</span><span>速度超前截距 RCg/4 = <b>${(RC * g / 4).toFixed(2)} m/s</b></span>`;
+  }
+  sl.addEventListener('input', draw); window.addEventListener('cpho-redraw', draw); draw();
+} catch(e) {} })();
+</script>
+</body>
+</html>

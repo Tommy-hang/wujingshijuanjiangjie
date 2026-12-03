@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>全国大学生物理竞赛 · 35–39 届真题可视化精讲总导航</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #7c3aed;
+    --accent-soft: #f5f3ff;
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --radius: 14px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #263248;
+    --primary: #60a5fa;
+    --primary-soft: rgba(96, 165, 250, 0.14);
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.14);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 22px 72px;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .topbar h1 { margin: 0; font-size: 24px; color: var(--primary); }
+  .theme-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 26px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 19px; }
+  .hero p { margin: 4px 0; color: var(--text-muted); font-size: 14.5px; }
+  .tot-bar-wrap { margin-top: 14px; }
+  .bar {
+    height: 10px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.3s ease;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .yr {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .cnt {
+    font-size: 12.5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-weight: 700;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .cta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14px;
+  }
+  .tips {
+    margin-top: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    font-size: 14px;
+  }
+  .tips h3 { margin: 0 0 8px; font-size: 16px; }
+  .tips ul { margin: 6px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>⚡ 全国大学生物理竞赛 · 纯小白可视化精讲书架</h1>
+    <button class="theme-btn" id="theme-toggle">🌙 深色护眼模式</button>
+  </div>
+
+  <div class="hero">
+      <noscript><div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:#fef2f2;border:1px solid #f87171;color:#b91c1c;font-weight:700;font-size:13.5px;">⚠️ 当前查看器禁用了 JavaScript，所以交互动画无法运行！请在文件夹中直接双击本 HTML 文件，用 Chrome 或 Edge 浏览器打开即可观看全部动画。</div></noscript>
+    <h2>35–39 届指定 56 道核心真题 · 从零推导到一通百通</h2>
+    <p>每一届独立打包为离线单文件 HTML，双击浏览器即可直接打开；所有公式使用浏览器原生 MathML 渲染（无需联网、绝无乱码），并内置专属交互物理动画、陌生名词词典、公式零跳步推导与万能解题 SOP。</p>
+    <div class="tot-bar-wrap">
+      <div style="font-size:13.5px;">五卷累计掌握进度：<strong id="tot-text">0 / 56 题</strong></div>
+      <div class="bar"><div class="bar-fill" id="tot-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="第39届真题精讲.html">
+      <div class="card-head">
+        <span class="yr">第 39 届真题精讲</span>
+        <span class="cnt" id="c39">0 / 9</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-muted);">涵盖第 <strong>7, 8, 9, 10, 11, 12, 13, 14, 15</strong> 题（9 个交互模拟器）</div>
+      <div class="tags">
+        <span class="tag">绝热与熵</span><span class="tag">霍尔效应</span><span class="tag">衬比度</span><span class="tag">相对论爆炸</span>
+        <span class="tag">竖直圆轨纯滚动</span><span class="tag">阿基米德螺线曲率</span><span class="tag">感生电场变轨</span><span class="tag">无限LC网络</span><span class="tag">FP干涉仪</span>
+      </div>
+      <div class="cta">进入第 39 届精讲 →</div>
+    </a>
+
+    <a class="card" href="第38届真题精讲.html">
+      <div class="card-head">
+        <span class="yr">第 38 届真题精讲</span>
+        <span class="cnt" id="c38">0 / 12</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-muted);">涵盖第 <strong>2, 3, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17</strong> 题</div>
+      <div class="tags">
+        <span class="tag">玻尔模型</span><span class="tag">π介子衰变</span><span class="tag">伯努利皮托管</span><span class="tag">非弹性碰撞</span>
+        <span class="tag">空调熵增</span><span class="tag">斜面慢拉轨迹</span><span class="tag">半圆柱滚摆</span><span class="tag">同心黑体球壳</span>
+        <span class="tag">超新星中微子</span><span class="tag">混气声速</span><span class="tag">立方体电阻</span><span class="tag">受抑全反射</span>
+      </div>
+      <div class="cta">进入第 38 届精讲 →</div>
+    </a>
+
+    <a class="card" href="第37届真题精讲.html">
+      <div class="card-head">
+        <span class="yr">第 37 届真题精讲</span>
+        <span class="cnt" id="c37">0 / 12</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-muted);">涵盖第 <strong>1, 2, 3, 4, 9, 10, 12, 13, 14, 15, 16, 17</strong> 题（12 个交互模拟器）</div>
+      <div class="tags">
+        <span class="tag">离心力+科氏力</span><span class="tag">牛顿环</span><span class="tag">μ子时空膨胀</span>
+        <span class="tag">单缝衍射</span><span class="tag">相对论多普勒</span><span class="tag">三杯滚下</span>
+        <span class="tag">绝热瓶气柱振动</span><span class="tag">氘氚核聚变</span><span class="tag">等倾干涉</span>
+        <span class="tag">蹦蹦床标度</span><span class="tag">拉普拉斯网络</span><span class="tag">载流柱内电场</span>
+      </div>
+      <div class="cta">进入第 37 届精讲 →</div>
+    </a>
+
+    <a class="card" href="第36届真题精讲.html">
+      <div class="card-head">
+        <span class="yr">第 36 届真题精讲</span>
+        <span class="cnt" id="c36">0 / 11</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-muted);">涵盖第 <strong>4, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17</strong> 题（8 个交互模拟器）</div>
+      <div class="tags">
+        <span class="tag">警车山壁多普勒</span><span class="tag">平移等温线热容</span><span class="tag">洛伦兹力测E/B</span>
+        <span class="tag">费马原理</span><span class="tag">黑体辐射</span><span class="tag">氯气+双线扭摆</span>
+        <span class="tag">有向光程椭圆双曲</span><span class="tag">4D超立方体电阻</span><span class="tag">十字双杆换轴</span>
+        <span class="tag">四面体交直流电桥</span><span class="tag">球面自身场强</span>
+      </div>
+      <div class="cta">进入第 36 届精讲 →</div>
+    </a>
+
+    <a class="card" href="第35届真题精讲.html">
+      <div class="card-head">
+        <span class="yr">第 35 届真题精讲</span>
+        <span class="cnt" id="c35">0 / 12</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-muted);">涵盖第 <strong>3, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17</strong> 题（9 个交互模拟器）</div>
+      <div class="tags">
+        <span class="tag">玻尔兹曼熵</span><span class="tag">基尔霍夫</span><span class="tag">迈克尔逊条纹缩进</span>
+        <span class="tag">经典黑洞</span><span class="tag">火箭发激光</span><span class="tag">2D薄板标度电阻</span>
+        <span class="tag">振动激发阶跃</span><span class="tag">三球细杆离墙</span><span class="tag">双曲线光路</span>
+        <span class="tag">相对论绕环弹力</span><span class="tag">斜块逆滚球</span><span class="tag">RC导轨滑棒</span>
+      </div>
+      <div class="cta">进入第 35 届精讲 →</div>
+    </a>
+  </div>
+
+  <div class="tips">
+    <h3>💡 推荐学习节奏（最大化一通百通效果）</h3>
+    <ul>
+      <li><strong>第一步（先玩动画再看推导）</strong>：每题先拖动交互滑块玩 20 秒，把物理画面装进脑子，再读“公式从哪来”，理解速度翻倍。</li>
+      <li><strong>第二步（遮住解析独立默写 SOP）</strong>：每道题看完后，合上页面在草稿纸上从头自己推一遍关键公式，能推通再点右上角“标记为已掌握”。</li>
+      <li><strong>第三步（跨届串联同主题）</strong>：比如把 39-10、38-3、38-9、38-14、37-3、37-9 串起来刷，整个狭义相对论直接闭环！</li>
+    </ul>
+  </div>
+</div>
+<script>
+function safeGet(k, def) {
+  try { const ls = window['local' + 'Storage']; const v = ls && ls.getItem(k); return v === null || v === undefined ? def : v; }
+  catch (e) { return def; }
+}
+function safeSet(k, v) {
+  try { const ls = window['local' + 'Storage']; if (ls) ls.setItem(k, v); }
+  catch (e) {}
+}
+
+  const c39 = JSON.parse(safeGet('cpho39_done', null) || '[]').length;
+  const c38 = JSON.parse(safeGet('cpho38_done', null) || '[]').length;
+  const c37 = JSON.parse(safeGet('cpho37_done', null) || '[]').length;
+  const c36 = JSON.parse(safeGet('cpho36_done', null) || '[]').length;
+  const c35 = JSON.parse(safeGet('cpho35_done', null) || '[]').length;
+  document.getElementById('c39').textContent = `${c39} / 9`;
+  document.getElementById('c38').textContent = `${c38} / 12`;
+  document.getElementById('c37').textContent = `${c37} / 12`;
+  document.getElementById('c36').textContent = `${c36} / 11`;
+  document.getElementById('c35').textContent = `${c35} / 12`;
+  const tot = c39 + c38 + c37 + c36 + c35;
+  document.getElementById('tot-text').textContent = `${tot} / 56 题`;
+  document.getElementById('tot-fill').style.width = `${(tot / 56) * 100}%`;
+
+  const tbtn = document.getElementById('theme-toggle');
+  function applyTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    tbtn.textContent = dark ? '☀️ 切换浅色纸感模式' : '🌙 切换深色护眼模式';
+    safeSet('cpho_theme', dark ? 'dark' : 'light');
+  }
+  applyTheme(safeGet('cpho_theme', null) === 'dark');
+  tbtn.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+</script>
+</body>
+</html>
