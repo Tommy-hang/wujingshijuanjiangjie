@@ -755,6 +755,10 @@
           3. <strong>联立电导率 <math><mi>σ</mi></math> 求迁移率</strong> <math><mi>μ</mi><mo>=</mo><mi>σ</mi><mo>|</mo><msub><mi>R</mi><mi>H</mi></msub><mo>|</mo></math>；<br/>
           4. <strong>电磁流量计（同源马甲）</strong>：管径 <math><mi>D</mi></math> 液体流速 <math><mi>v</mi></math>，垂直磁场 <math><mi>B</mi></math>，电压 <math><mi>U</mi><mo>=</mo><mi>B</mi><mi>D</mi><mi>v</mi></math>，体积流量 <math><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>π</mi><mi>D</mi><mi>U</mi></mrow><mrow><mn>4</mn><mi>B</mi></mrow></mfrac></math>。
         </div>
+        <details>
+          <summary>📝 通关自测：如果本题其他条件不变，仅将磁场改为沿 −z 方向，且测得 U<sub>AA'</sub> = −6.55 mV，半导体是什么类型？若只把宽度 b 加倍，U<sub>H</sub> 怎么变？（点开核对）</summary>
+          <p><strong>解析：</strong>① 磁场改为 <math><mo>−</mo><mi>z</mi></math> 后，右手定则 <math><mover><mi>I</mi><mo>→</mo></mover><mo>×</mo><mover><mi>B</mi><mo>→</mo></mover><mo>=</mo><mover><mi>x</mi><mo>^</mo></mover><mo>×</mo><mo>(</mo><mo>−</mo><mover><mi>z</mi><mo>^</mo></mover><mo>)</mo><mo>=</mo><mo>+</mo><mover><mi>y</mi><mo>^</mo></mover></math>，载流子全部偏往 <strong><math><mi>A</mi></math> 面</strong>！而 <math><msub><mi>U</mi><mrow><mi>A</mi><msup><mi>A</mi><mo>'</mo></msup></mrow></msub><mo>=</mo><msub><mi>φ</mi><mi>A</mi></msub><mo>−</mo><msub><mi>φ</mi><msup><mi>A</mi><mo>'</mo></msup></msub><mo>&lt;</mo><mn>0</mn></math> 说明 <math><mi>A</mi></math> 面电势更低（堆着负电荷），故为 <strong>n 型半导体</strong>！② 由 <math><mo>|</mo><msub><mi>U</mi><mi>H</mi></msub><mo>|</mo><mo>=</mo><mfrac><mrow><mi>I</mi><mi>B</mi></mrow><mrow><mi>n</mi><mi>e</mi><mi>a</mi></mrow></mfrac></math>，宽度 <math><mi>b</mi></math> 已被约掉，只把 <math><mi>b</mi></math> 加倍时 <math><msub><mi>U</mi><mi>H</mi></msub></math> <strong>完全不变</strong>！</p>
+        </details>
       </div>
     </article>
 
@@ -862,6 +866,10 @@
             <tr><td>非单色光（时间相干，谱宽 <math><mi>Δ</mi><mi>λ</mi></math>）</td><td><math><mo>|</mo><mi>sinc</mi><mo>(</mo><mfrac><mrow><mi>π</mi><mi>Δ</mi><mi>r</mi></mrow><msub><mi>L</mi><mi>c</mi></msub></mfrac><mo>)</mo><mo>|</mo></math></td><td>相干长度 <math><msub><mi>L</mi><mi>c</mi></msub><mo>=</mo><mfrac><msup><mi>λ</mi><mn>2</mn></msup><mrow><mi>Δ</mi><mi>λ</mi></mrow></mfrac></math></td></tr>
           </tbody>
         </table>
+        <details>
+          <summary>📝 通关自测：如果本题不是连续狭缝，而是“间距为 b 的两个等亮非相干点光源（双星模型）”，R=100 cm、d=1.00 mm、λ=600 nm，首次消光时间距 b₀ 是多少？（点开核对）</summary>
+          <p><strong>解析：</strong>双点光源不是积分 <math><mi>sinc</mi></math>，而是两套错位条纹直接相加，衬比度为 <math><mi>V</mi><mo>=</mo><mo>|</mo><mi>cos</mi><mo>(</mo><mfrac><mrow><mi>π</mi><mi>b</mi><mi>d</mi></mrow><mrow><mi>λ</mi><mi>R</mi></mrow></mfrac><mo>)</mo><mo>|</mo></math>！首次消光要求余弦里面等于 <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>（明纹正好叠在暗纹上），故 <math><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>λ</mi><mi>R</mi></mrow><mrow><mn>2</mn><mi>d</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><msup><mn>10</mn><mn>−9</mn></msup><mo>×</mo><mn>1.00</mn></mrow><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mn>−3</mn></msup></mrow></mfrac><mo>=</mo><mn>0.300</mn><mspace width="0.2em"/><mi>mm</mi></math>——正好是连续狭缝的一半！</p>
+        </details>
       </div>
     </article>
 
@@ -956,6 +964,10 @@
           2. 列<strong>总动量守恒</strong>：<math><mo>∑</mo><msub><mover><mi>p</mi><mo>→</mo></mover><mtext>前</mtext></msub><mo>=</mo><mo>∑</mo><msub><mover><mi>p</mi><mo>→</mo></mover><mtext>后</mtext></msub></math>；<br/>
           3. 遇到“碰撞合体求静质量”或“非对称二体衰变（见 38 届第 3 题、第 9 题）”，直接祭出四维不变量：<math><msubsup><mi>E</mi><mtext>总</mtext><mn>2</mn></msubsup><mo>−</mo><mo>(</mo><msub><mi>p</mi><mtext>总</mtext></msub><mi>c</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mo>(</mo><msub><mi>M</mi><mn>0</mn></msub><msup><mi>c</mi><mn>2</mn></msup><msup><mo>)</mo><mn>2</mn></msup></math>，一秒跳过解速度！
         </div>
+        <details>
+          <summary>📝 通关自测：静止质量为 m₀ 的静止粒子爆炸均分为两块，每块以 0.6c 反向飞出，求爆炸释放的总动能占原静止能量的百分比！（点开核对）</summary>
+          <p><strong>解析：</strong>由对称性及总动质量守恒，每块动质量仍为 <math><mi>m</mi><mo>=</mo><mn>0.5</mn><mspace width="0.15em"/><msub><mi>m</mi><mn>0</mn></msub></math>。<math><mi>β</mi><mo>=</mo><mn>0.6</mn><mo>⇒</mo><msqrt><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></msqrt><mo>=</mo><mn>0.8</mn></math>，故每块静质量 <math><msubsup><mi>m</mi><mn>0</mn><mo>'</mo></msubsup><mo>=</mo><mn>0.5</mn><mspace width="0.15em"/><msub><mi>m</mi><mn>0</mn></msub><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>0.4</mn><mspace width="0.15em"/><msub><mi>m</mi><mn>0</mn></msub></math>。两块总静质量 <math><mn>0.8</mn><mspace width="0.15em"/><msub><mi>m</mi><mn>0</mn></msub></math>，亏损的质量 <math><mi>Δ</mi><msub><mi>m</mi><mn>0</mn></msub><mo>=</mo><mn>0.2</mn><mspace width="0.15em"/><msub><mi>m</mi><mn>0</mn></msub></math> 全部转化为总动能，占比正好是 <strong><math><mn>20</mn><mo>%</mo></math></strong>！</p>
+        </details>
       </div>
     </article>
 
@@ -1101,6 +1113,10 @@
           3. 求 <math><mi>N</mi></math> 用法向牛二，求 <math><mi>f</mi></math> 联立切向牛二 + 绕质心转动定律（或者直接对能量守恒两边对时间求导秒得 <math><mover><mi>ω</mi><mo>˙</mo></mover></math>，再算 <math><mi>f</mi><mo>=</mo><mi>I</mi><mover><mi>ω</mi><mo>˙</mo></mover><mo>/</mo><mi>r</mi></math>！）；<br/>
           4. 临界检查：不脱离 <math><mi>N</mi><mo>≥</mo><mn>0</mn></math>，不打滑 <math><mo>|</mo><mi>f</mi><mo>|</mo><mo>≤</mo><mi>μ</mi><mi>N</mi></math>，遇到 <math><mi>A</mi><mi>sin</mi><mi>θ</mi><mo>+</mo><mi>B</mi><mi>cos</mi><mi>θ</mi></math> 立刻辅助角找最值！
         </div>
+        <details>
+          <summary>📝 通关自测：如果把本题中的实心球（I = 2/5 mr²）换成薄壁空心球壳（I = 2/3 mr²），在 μ 足够大做纯滚动时，不脱离最高点的最小初速度 v₀ 是多少？（点开核对）</summary>
+          <p><strong>解析：</strong>套用万能 SOP 第 2 步：总动能 <math><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>。最高点机械能守恒：<math><mfrac><mn>5</mn><mn>6</mn></mfrac><mi>m</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>m</mi><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo></math>，结合最高点临界 <math><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo></math>，立刻解得 <math><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mn>12</mn><mn>5</mn></mfrac><mo>)</mo><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mn>17</mn><mn>5</mn></mfrac><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo></math>，即 <strong><math><msub><mi>v</mi><mn>0</mn></msub><mo>≥</mo><msqrt><mfrac><mn>17</mn><mn>5</mn></mfrac><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo></msqrt><mo>≈</mo><mn>1.844</mn><msqrt><mi>g</mi><mo>(</mo><mi>R</mi><mo>−</mo><mi>r</mi><mo>)</mo></msqrt></math></strong>！（空心球转动储能池更大，需要的最低点平动初速反而更小！）</p>
+        </details>
       </div>
     </article>
 
@@ -1223,6 +1239,10 @@
           • <strong>椭圆（长半轴 a、短半轴 b）</strong>：构造行星绕焦点运动，近焦点速度 <math><msub><mi>v</mi><mi>p</mi></msub></math> 联立开普勒能量+角动量，直接算出顶点曲率半径 <math><mi>ρ</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>/</mo><mi>a</mi></math>（下一题第 13 题马上就要用到！）；<br/>
           • <strong>任意极坐标曲线 <math><mi>r</mi><mo>(</mo><mi>θ</mi><mo>)</mo></math></strong>：构造无摩擦水平轨道等速率运动，完全照搬本题极坐标求导！
         </div>
+        <details>
+          <summary>📝 通关自测：利用“物理法”求抛物线 y = kx² 在原点顶点处以及任意点 x 处的曲率半径 ρ！（点开核对）</summary>
+          <p><strong>解析：</strong>构造平抛运动 <math><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>,</mo><mspace width="0.3em"/><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mfrac><mi>g</mi><mrow><mn>2</mn><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac><msup><mi>x</mi><mn>2</mn></msup></math>，对照 <math><mi>y</mi><mo>=</mo><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup></math> 得 <math><mfrac><mi>g</mi><mrow><mn>2</mn><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac><mo>=</mo><mi>k</mi><mo>⇒</mo><mfrac><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mi>g</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>k</mi></mrow></mfrac></math>。① 在顶点 <math><mi>x</mi><mo>=</mo><mn>0</mn></math>，速度水平 <math><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub></math>，重力垂直速度 <math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>g</mi></math>，故 <strong><math><msub><mi>ρ</mi><mn>0</mn></msub><mo>=</mo><mfrac><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mi>g</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>k</mi></mrow></mfrac></math></strong>！② 在任意点，斜率 <math><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>y</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>k</mi><mi>x</mi></math>，此时 <math><mi>v</mi><mo>=</mo><mfrac><msub><mi>v</mi><mn>0</mn></msub><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></math>、<math><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>g</mi><mi>cos</mi><mi>α</mi></math>，故 <strong><math><mi>ρ</mi><mo>=</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msub><mi>a</mi><mi>n</mi></msub></mfrac><mo>=</mo><mfrac><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mi>g</mi><msup><mi>cos</mi><mn>3</mn></msup><mi>α</mi></mrow></mfrac><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>4</mn><msup><mi>k</mi><mn>2</mn></msup><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mrow><mn>2</mn><mi>k</mi></mrow></mfrac></math></strong>，一秒复现高数曲率公式！</p>
+        </details>
       </div>
     </article>
 
@@ -1351,6 +1371,10 @@
           2. 用楞次定律判清感生电场方向，乘电荷正负号定加速还是减速；<br/>
           3. 突变完变成纯平方反比力场后，用 <math><mi>E</mi></math> 正负定轨道形状，用 <math><mi>E</mi><mo>=</mo><mo>−</mo><mfrac><mi>k</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math> 和开普勒第三定律 2 行秒求周期！
         </div>
+        <details>
+          <summary>📝 通关自测：如果在真空中有一个带电 +q、质量 m 的小珠串在半径 R 的光滑绝缘圆环上静止不动，垂直环面突然开启匀强磁场 B（从 0 增至 B），小珠最终获得多大速率？（点开核对）</summary>
+          <p><strong>解析：</strong>完全照搬万能套路第 1 步！磁场从 <math><mn>0</mn></math> 变到 <math><mi>B</mi></math>，半径 <math><mi>R</mi></math> 处涡旋感生电场 <math><msub><mi>E</mi><mi>θ</mi></msub><mo>=</mo><mfrac><mi>R</mi><mn>2</mn></mfrac><mfrac><mrow><mi mathvariant="normal">d</mi><mi>B</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math>。对小珠切向应用动量定理积分：<math><mi>m</mi><mi>v</mi><mo>=</mo><mo>∫</mo><mi>q</mi><msub><mi>E</mi><mi>θ</mi></msub><mspace width="0.1em"/><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>R</mi></mrow><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>B</mi></msubsup><mi mathvariant="normal">d</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>B</mi><mi>R</mi></mrow><mn>2</mn></mfrac></math>，立得 <strong><math><mi>v</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mi>B</mi><mi>R</mi></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac></math></strong>！（与开启快慢毫无关系！）</p>
+        </details>
       </div>
     </article>
 
@@ -1452,6 +1476,10 @@
         <div class="sop-box">
           如果把题目里的 <math><mi>L</mi></math> 和 <math><mi>C</mi></math> <strong>互换位置</strong>（串联电容 <math><mi>C</mi></math>、并联电感 <math><mi>L</mi></math>，变成<strong>高通滤波器</strong>），完全照搬本题 3 行：只需让 <math><msubsup><mi>Z</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>4</mn><msub><mi>Z</mi><mn>1</mn></msub><msub><mi>Z</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn></math> 即可！代进去 <math><mo>−</mo><mfrac><mn>1</mn><mrow><msup><mi>ω</mi><mn>2</mn></msup><msup><mi>C</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn><mi>L</mi></mrow><mi>C</mi></mfrac><mo>≥</mo><mn>0</mn><mo>⇒</mo><mi>ω</mi><mo>≥</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>L</mi><mi>C</mi></msqrt></mrow></mfrac></math>——一模一样秒杀！
         </div>
+        <details>
+          <summary>📝 通关自测：如果本题无限梯形网络中，每级横着串联电阻 R、竖着并联电阻 R（纯直流电阻无限梯子），总等效电阻 Z 是多少？信号每过一级振幅衰减为原来的几倍？（点开核对）</summary>
+          <p><strong>解析：</strong>把 <math><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>R</mi><mo>,</mo><mspace width="0.2em"/><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mi>R</mi></math> 代入自相似方程 <math><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><mi>R</mi><mi>Z</mi><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></math>，取正根立得黄金比例 <strong><math><mi>Z</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mi>R</mi><mo>≈</mo><mn>1.618</mn><mspace width="0.15em"/><mi>R</mi></math></strong>！逐级电压衰减比 <math><mfrac><msub><mi>U</mi><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></msub><msub><mi>U</mi><mi>N</mi></msub></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mi>R</mi><mi>Z</mi></mfrac><mo>=</mo><mfrac><mrow><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>0.618</mn></math>（有损耗电阻的网络永远衰减，只有纯电抗无损耗网络才存在振幅不减的通带！）。</p>
+        </details>
       </div>
     </article>
 
@@ -1570,6 +1598,10 @@
           • <strong>精细度（反映峰有多尖）</strong>：<math><mi>F</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msqrt><mi>R</mi></msqrt></mrow><mrow><mn>1</mn><mo>−</mo><mi>R</mi></mrow></mfrac></math><br/>
           • <strong>最小可分辨波长差 / 频率差</strong>：<math><mi>Δ</mi><msub><mi>λ</mi><mtext>min</mtext></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>λ</mi><mtext>FSR</mtext></msub></mrow><mi>F</mi></mfrac><mo>=</mo><mfrac><mi>λ</mi><mrow><mi>k</mi><mi>F</mi></mrow></mfrac></math>，<math><mi>Δ</mi><msub><mi>ν</mi><mtext>min</mtext></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>2</mn><mi>n</mi><mi>h</mi><mi>F</mi></mrow></mfrac></math>
         </div>
+        <details>
+          <summary>📝 通关自测：若想把本题 FP 仪的测速精度提高到 1.0 m/s，在反射率 R = 98.5% 不变的情况下，需要把腔长 h 调大到至少多少厘米？（点开核对）</summary>
+          <p><strong>解析：</strong>由 <math><msub><mi>v</mi><mtext>min</mtext></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>λ</mi><mtext>min</mtext></msub></mrow><mrow><mn>2</mn><msub><mi>λ</mi><mn>0</mn></msub></mrow></mfrac><mi>c</mi><mo>=</mo><mfrac><mi>c</mi><mrow><mn>2</mn><mi>k</mi><mi>F</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>c</mi><msub><mi>λ</mi><mn>0</mn></msub></mrow><mrow><mn>4</mn><mi>n</mi><mi>h</mi><mi>F</mi></mrow></mfrac></math>，可见最小可测速度与腔长 <math><mi>h</mi></math> 严格成<strong>反比</strong>（<math><msub><mi>v</mi><mtext>min</mtext></msub><mo>∝</mo><mfrac><mn>1</mn><mi>h</mi></mfrac></math>）！原来 <math><mi>h</mi><mo>=</mo><mn>2.5</mn><mspace width="0.15em"/><mi>cm</mi></math> 时 <math><msub><mi>v</mi><mtext>min</mtext></msub><mo>=</mo><mn>7.2</mn><mspace width="0.15em"/><mi mathvariant="normal">m/s</mi></math>，要缩小 <math><mn>7.2</mn></math> 倍到 <math><mn>1.0</mn><mspace width="0.15em"/><mi mathvariant="normal">m/s</mi></math>，只需把腔长放大 <math><mn>7.2</mn></math> 倍：<strong><math><msup><mi>h</mi><mo>'</mo></msup><mo>=</mo><mn>2.5</mn><mo>×</mo><mn>7.2</mn><mo>=</mo><mn>18.0</mn><mspace width="0.15em"/><mi>cm</mi></math></strong>！</p>
+        </details>
       </div>
     </article>
 
